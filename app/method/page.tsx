@@ -1,0 +1,57 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Method · CrossTime" };
+function Eq({ children }: { children: React.ReactNode }) {
+  return <p className="my-3 overflow-x-auto rounded-lg border border-line bg-white px-4 py-3 font-mono text-sm">{children}</p>;
+}
+export default function Method() {
+  return (
+    <article className="mx-auto max-w-3xl px-4 py-10 leading-relaxed">
+      <p className="text-sm font-semibold uppercase tracking-wider text-brand">Method</p>
+      <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">How CrossTime estimates who gets stranded</h1>
+      <h2 className="mt-8 text-xl font-semibold">1. Crossing length</h2>
+      <Eq>L = lanes × lane width + bike lanes × 5 ft + parking lanes × 8 ft (0 with curb extensions) + median width</Eq>
+      <p>With a raised refuge island, reaching the island (half the roadway) counts as reaching safety.</p>
+      <h2 className="mt-8 text-xl font-semibold">2. Signal time</h2>
+      <Eq>clearance C = ⌈ L / v_c ⌉,  v_c = 3.5 ft/s (or 3.0)   ·   time until cross traffic: T = WALK + C</Eq>
+      <p>
+        The WALK interval (typically 4 to 7 s) and clearance at 3.5 ft/s follow the conventions described in the Maryland SHA Bicycle and Pedestrian
+        Design Guidelines (Ch. 11). Yellow and all-red intervals and local rules vary; every value is editable.
+      </p>
+      <h2 className="mt-8 text-xl font-semibold">3. Walking speeds</h2>
+      <p className="mt-2">
+        Asher et al. (2012) report mean walking speeds of 0.9 m/s (men) and 0.8 m/s (women) for adults 65+, with 84% and 93% below 1.2 m/s. Assuming a
+        normal distribution, the standard deviation follows from those two numbers:
+      </p>
+      <Eq>P(v &lt; 1.2) = p  ⇒  σ = (1.2 − μ) / Φ⁻¹(p)   →  women σ ≈ 0.27 m/s, men σ ≈ 0.30 m/s</Eq>
+      <p>
+        This is an approximation: the published share counts people who couldn&apos;t do the test as impaired, and real speeds are skewed. You can add
+        your own measured speed from a timed 4, 6 or 10 m walk.
+      </p>
+      <h2 className="mt-8 text-xl font-semibold">4. Share stranded</h2>
+      <Eq>stepping off at WALK: P(v &lt; L / T)   ·   stepping off as WALK ends: P(v &lt; L / C)</Eq>
+      <h2 className="mt-8 text-xl font-semibold">5. Fixes</h2>
+      <p className="mt-2">
+        Curb extensions remove the parking lanes from the crossing; a refuge island (6 ft or the existing median) gives a safe halfway point; a road diet
+        turns four lanes into three; timing fixes use 3.0 ft/s clearance or add 5 s of WALK. Each fix is re-scored. Its cost is the change in pedestrian
+        phase length per cycle, which affects vehicle delay. Shorter crossings shorten the clearance, so geometric fixes can save time.
+      </p>
+      <h2 className="mt-8 text-xl font-semibold">6. Checks</h2>
+      <ul className="mt-2 list-disc space-y-1.5 pl-6">
+        <li>The normal CDF and its inverse agree, and the derived SDs reproduce Asher et al.&apos;s 93% and 84% exactly.</li>
+        <li>Lengths add up, curb extensions remove parking, and clearance rounds up to whole seconds.</li>
+        <li>Starting late is never better than starting at WALK; every fix lowers the share stranded; geometric fixes add no signal time.</li>
+      </ul>
+      <h2 className="mt-8 text-xl font-semibold">Limits</h2>
+      <ul className="mt-2 list-disc space-y-1.5 pl-6">
+        <li>Walking speeds come from one English survey. Wheelchair users, people with canes or walkers, and children need their own data.</li>
+        <li>No start-up delay, no platooning or crowding, and no turning-vehicle conflicts (leading pedestrian intervals address those).</li>
+      </ul>
+      <h2 className="mt-8 text-xl font-semibold">References</h2>
+      <ol className="mt-2 list-decimal space-y-1.5 pl-6 text-sm">
+        <li>Asher L, Aresu M, Falaschetti E, Mindell J. Most older pedestrians are unable to cross the road in time: a cross-sectional study. <i>Age Ageing</i> 2012. PMID 22695790.</li>
+        <li>Maryland State Highway Administration. Bicycle and Pedestrian Design Guidelines, Chapter 11: Pedestrian Signs and Signals. <a className="text-brand underline" href="https://roads.maryland.gov/OOTS/Chapter%2011%20-%20Ped%20Signs%20and%20Signals.pdf">roads.maryland.gov</a></li>
+      </ol>
+    </article>
+  );
+}
