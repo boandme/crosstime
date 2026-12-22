@@ -48,7 +48,7 @@ export function CrossingDiagram({ c }: { c: Crossing }) {
 
 /** Time-distance diagram: each group's median walker vs the WALK and clearance intervals. */
 export function TimeDistance({ lengthFt, walkS, totalS, walkers }: { lengthFt: number; walkS: number; totalS: number; walkers: { name: string; speed: number; color: string }[] }) {
-  const W = 1000, H = 300, M = { l: 60, r: 20, t: 20, b: 44 };
+  const W = 620, H = 340, M = { l: 40, r: 14, t: 24, b: 40 };
   const tMax = Math.max(totalS + 10, ...walkers.map((w) => (lengthFt * 0.3048) / w.speed + 4));
   const sx = (t: number) => M.l + (t / tMax) * (W - M.l - M.r);
   const sy = (ft: number) => H - M.b - (ft / lengthFt) * (H - M.t - M.b);
