@@ -1,6 +1,6 @@
 # CrossTime
 
-**Live site: https://boandme.github.io/urbanforge-project/**
+**Live site: https://boandme.github.io/crosstime/**
 
 Estimates the share of older pedestrians who can't finish a signalised crossing before cross traffic gets a green, from street geometry,
 signal timing and published walking-speed distributions (Asher et al. 2012), and ranks fixes by people helped and signal time added.

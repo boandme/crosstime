@@ -74,5 +74,5 @@ Cities have well-known fixes: curb extensions, refuge islands, road diets, longe
 Next.js, React, TypeScript, Tailwind CSS, Node.js, SVG, Vitest, Playwright, GitHub Pages
 
 # Links
-- GitHub: https://github.com/boandme/urbanforge-project
-- Website: https://boandme.github.io/urbanforge-project/
+- GitHub: https://github.com/boandme/crosstime
+- Website: https://boandme.github.io/crosstime/
