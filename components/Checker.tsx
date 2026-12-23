@@ -1,4 +1,5 @@
 "use client";
+import { apiFetch } from "@/lib/api-client";
 import { useEffect, useRef, useState } from "react";
 import { CrossingDiagram, TimeDistance } from "./CrossingDiagram";
 import { EXAMPLES, type Crossing } from "@/lib/crossing";
@@ -52,7 +53,7 @@ export function Checker() {
     clearTimeout(timer.current);
     const ctrl = new AbortController();
     timer.current = setTimeout(() => {
-      fetch("/api/check", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ crossing: c, yourSpeed: you }), signal: ctrl.signal })
+      apiFetch("/api/check", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ crossing: c, yourSpeed: you }), signal: ctrl.signal })
         .then((r) => r.json()).then((d) => d.ok && setRes(d)).catch(() => {});
     }, 100);
     return () => ctrl.abort();

@@ -28,8 +28,8 @@ Cities have well-known fixes: curb extensions, refuge islands, road diets, longe
   - clearance = ⌈L / v_c⌉ and time to cross traffic T = WALK + clearance;
   - share stranded = P(v < L/T) for a walking-speed distribution.
 - **Walking speeds from published numbers:** for women and men 65+, I used Asher et al.'s means and derived each standard deviation from the share below 1.2 m/s (σ = (1.2 − μ)/Φ⁻¹(p)), which gives about 0.27 m/s for women and 0.30 m/s for men. The derivation is on the Method page.
-- **Statistics:** my own normal CDF and inverse CDF (Acklam's approximation), with tests showing they agree and reproduce Asher et al.'s 93% and 84% exactly.
-- **App:** Next.js (App Router, TypeScript), Tailwind CSS, server API routes `/api/check` and `/api/batch`, and custom SVG for the street drawing and the time–distance diagram.
+- **Statistics:** a custom normal CDF and inverse CDF (Acklam's approximation), with tests showing they agree and reproduce Asher et al.'s 93% and 84% exactly.
+- **App:** Next.js (App Router, TypeScript), Tailwind CSS, API route handlers `/api/check` and `/api/batch` that the live GitHub Pages site runs in the browser, and custom SVG for the street drawing and the time–distance diagram.
 - **Tests:** 9 automated tests (Vitest) covering the statistics, geometry, rounding, the 50% point, starting late versus at WALK, that every fix helps and geometric fixes add no signal time, and CSV parsing and clamping.
 
 ## Development process
@@ -71,8 +71,8 @@ Cities have well-known fixes: curb extensions, refuge islands, road diets, longe
 2. Maryland State Highway Administration. Bicycle and Pedestrian Design Guidelines, Chapter 11: Pedestrian Signs and Signals. https://roads.maryland.gov/OOTS/Chapter%2011%20-%20Ped%20Signs%20and%20Signals.pdf
 
 # Built with
-Next.js, React, TypeScript, Tailwind CSS, Node.js, SVG, Vitest, Playwright, Vercel
+Next.js, React, TypeScript, Tailwind CSS, Node.js, SVG, Vitest, Playwright, GitHub Pages
 
 # Links
 - GitHub: https://github.com/boandme/urbanforge-project
-- Website: PENDING_DEPLOY
+- Website: https://boandme.github.io/urbanforge-project/

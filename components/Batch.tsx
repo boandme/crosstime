@@ -1,4 +1,5 @@
 "use client";
+import { apiFetch } from "@/lib/api-client";
 import { useState } from "react";
 import { CSV_HEADER } from "@/lib/csv";
 
@@ -17,7 +18,7 @@ export function Batch() {
   const [rows, setRows] = useState<Row[] | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const run = async (t: string) => {
-    const r = await fetch("/api/batch", { method: "POST", body: t }).then((x) => x.json());
+    const r = await apiFetch("/api/batch", { method: "POST", body: t }).then((x) => x.json());
     if (r.ok) { setRows(r.rows); setErr(r.skipped.length ? `Skipped line(s) ${r.skipped.join(", ")}.` : null); } else { setRows(null); setErr(r.error); }
   };
   return (
