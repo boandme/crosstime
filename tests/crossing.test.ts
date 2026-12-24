@@ -61,3 +61,16 @@ describe("planner CSV", () => {
     expect(r.skipped).toEqual([3]);
   });
 });
+
+describe("timeToServe", () => {
+  it("serves exactly the asked share when the signal gives that time", async () => {
+    const { EXAMPLES, GROUPS, evaluate, timeToServe } = await import("@/lib/crossing");
+    const c = EXAMPLES[0];
+    const need = timeToServe(c, GROUPS[0], 0.85)!;
+    // give WALK enough extra so that WALK + clearance = need
+    const base = evaluate(c);
+    const r = evaluate({ ...c, walkS: c.walkS + (need - base.totalS) });
+    expect(r.groups[0].failStart).toBeCloseTo(0.15, 2);
+    expect(need).toBeGreaterThan(base.totalS);
+  });
+});

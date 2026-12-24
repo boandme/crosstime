@@ -18,6 +18,7 @@ Cities have well-known fixes: curb extensions, refuge islands, road diets, longe
 - **Check a crossing.** Describe the street (travel lanes and widths, parking, bike lanes, painted median or raised refuge, curb extensions) and the signal (WALK seconds, clearance at 3.5 or 3.0 ft/s). CrossTime draws the crossing to scale and reports:
   - the share of women and men over 65 who can't reach the far curb (or the refuge island) before cross traffic gets a green, both if they step off at the start of WALK and if they step off late;
   - a time–distance diagram of typical walkers against the WALK, flashing DON'T WALK and cross-traffic phases.
+- **The time it would take.** Each check also says how much WALK plus clearance the crossing would need for 85% of women over 65 to finish (the slowest walker served is the 15th percentile of the speed distribution). For the 64 ft arterial that is about 38 s, 12 s more than the signal gives. On that street the design fixes, which shorten the crossing, bring the share stranded to 2%, while 5 more seconds of WALK only brings it to 26%.
 - **Fixes, ranked.** Each change is re-scored and ranked by older women helped, with its cost in seconds per signal cycle: curb extensions, refuge island, 4→3 road diet, 3.0 ft/s clearance, +5 s WALK, and all street-design changes together. On a typical 4-lane arterial with parking (64 ft, 26 s of pedestrian time), about 43% of women over 65 are stranded. Street-design changes bring that to 2% and actually *save* 7 seconds per cycle, while 5 more seconds of WALK only brings it to 26%.
 - **Measure your own speed.** A timed 4, 6 or 10 m walk adds "You" to the results.
 - **Rank a city's crossings.** Planners paste or upload a CSV of crossings and get them ranked by share of older women stranded, with the best single fix for each.
@@ -30,7 +31,7 @@ Cities have well-known fixes: curb extensions, refuge islands, road diets, longe
 - **Walking speeds from published numbers:** for women and men 65+, I used Asher et al.'s means and derived each standard deviation from the share below 1.2 m/s (σ = (1.2 − μ)/Φ⁻¹(p)), which gives about 0.27 m/s for women and 0.30 m/s for men. The derivation is on the Method page.
 - **Statistics:** a custom normal CDF and inverse CDF (Acklam's approximation), with tests showing they agree and reproduce Asher et al.'s 93% and 84% exactly.
 - **App:** Next.js (App Router, TypeScript), Tailwind CSS, API route handlers `/api/check` and `/api/batch` that the live GitHub Pages site runs in the browser, and custom SVG for the street drawing and the time–distance diagram.
-- **Tests:** 9 automated tests (Vitest) covering the statistics, geometry, rounding, the 50% point, starting late versus at WALK, that every fix helps and geometric fixes add no signal time, and CSV parsing and clamping.
+- **Tests:** 10 automated tests (Vitest) covering the statistics, geometry, rounding, the 50% point, starting late versus at WALK, that every fix helps and geometric fixes add no signal time, and CSV parsing and clamping.
 
 ## Development process
 1. **Problem research:** I read the walking-speed evidence (Asher et al. 2012) and pedestrian signal timing practice (Maryland SHA guidelines, which describe the WALK and clearance intervals and leading pedestrian intervals).

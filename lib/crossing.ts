@@ -186,3 +186,15 @@ export const EXAMPLES: (Crossing & { key: string; blurb: string })[] = [
   { key: "suburban", name: "6-lane suburban road", blurb: "Six 12 ft lanes and a 10 ft painted median, no parking.", travelLanes: 6, laneWidthFt: 12, parkingLanes: 0, parkingWidthFt: 8, bikeLanes: 2, bikeWidthFt: 5, median: "painted", medianWidthFt: 10, curbExtensions: false, walkS: 7, clearanceFtPerS: 3.5 },
   { key: "main", name: "2-lane main street", blurb: "Two 11 ft lanes with parking both sides.", travelLanes: 2, laneWidthFt: 11, parkingLanes: 2, parkingWidthFt: 8, bikeLanes: 0, bikeWidthFt: 5, median: "none", medianWidthFt: 0, curbExtensions: false, walkS: 7, clearanceFtPerS: 3.5 },
 ];
+
+/**
+ * Seconds of WALK + clearance needed so that a given share of a group, stepping off at the start of WALK,
+ * reaches the far curb (or the refuge island, if there is one). Uses the group's normal speed distribution:
+ * the slowest walker served is the (1 − share) quantile.
+ */
+export function timeToServe(c: Crossing, g: Group, share = 0.85): number | null {
+  const { total, toMedian } = crossingLengthFt(c);
+  const v = g.mean + zOf(1 - share) * g.sd;
+  if (!(v > 0)) return null;
+  return ((toMedian ?? total) * FT) / v;
+}

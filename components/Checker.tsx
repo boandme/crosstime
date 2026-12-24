@@ -2,7 +2,7 @@
 import { apiFetch } from "@/lib/api-client";
 import { useEffect, useRef, useState } from "react";
 import { CrossingDiagram, TimeDistance } from "./CrossingDiagram";
-import { EXAMPLES, type Crossing } from "@/lib/crossing";
+import { EXAMPLES, GROUPS, timeToServe, type Crossing } from "@/lib/crossing";
 
 interface GroupResult { key: string; name: string; failStart: number; failLate: number; medianShortS: number; neededSpeed: number }
 interface FixRes { key: string; name: string; detail: string; lengthFt: number; addedS: number; groups: GroupResult[] }
@@ -118,6 +118,18 @@ export function Checker() {
               <p className="mt-1 text-sm text-muted tabular">
                 {Math.round(res.base.lengthFt)} ft crossing · WALK {c.walkS} s + flashing DON&apos;T WALK {res.base.clearanceS} s = {res.base.totalS} s · needs {(res.base.groups[0].neededSpeed).toFixed(2)} m/s to finish
               </p>
+              {(() => {
+                const need = timeToServe(res.crossing, GROUPS[0], 0.85);
+                if (need === null) return null;
+                const extra = Math.ceil(need - res.base.totalS);
+                return (
+                  <p className="mt-2 text-sm font-medium text-ink">
+                    {extra > 0
+                      ? <>To let 85% of women over 65 finish, this crossing needs about <span className="tabular">{Math.ceil(need)} s</span> of WALK plus clearance: <span className="tabular">{extra} s</span> more than now, or a shorter crossing (see the fixes below).</>
+                      : <>The signal already gives enough time for at least 85% of women over 65 ({Math.ceil(need)} s needed).</>}
+                  </p>
+                );
+              })()}
             </div>
             <section className="card p-4 sm:p-5" aria-labelledby="geo-h">
               <h2 id="geo-h" className="font-semibold">The crossing</h2>
