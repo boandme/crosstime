@@ -21,7 +21,7 @@ Cities have well-known fixes: curb extensions, refuge islands, road diets, longe
 - **The time it would take.** Each check also says how much WALK plus clearance the crossing would need for 85% of women over 65 to finish (the slowest walker served is the 15th percentile of the speed distribution). For the 64 ft arterial that is about 38 s, 12 s more than the signal gives. Shortening the crossing lowers that target, which is what the fixes below do.
 - **Fixes, ranked.** Each change is re-scored and ranked by older women helped, with its cost in seconds per signal cycle: curb extensions, refuge island, 4→3 road diet, 3.0 ft/s clearance, +5 s WALK, and all street-design changes together. On a typical 4-lane arterial with parking (64 ft, 26 s of pedestrian time), about 43% of women over 65 are stranded. Street-design changes bring that to 2% and actually *save* 7 seconds per cycle, while 5 more seconds of WALK only brings it to 26%.
 - **Measure your own speed.** A timed 4, 6 or 10 m walk adds "You" to the results.
-- **Rank a city's crossings.** Planners paste or upload a CSV of crossings and get them ranked by share of older women stranded, with the best single fix for each.
+- **Rank a city's crossings.** Planners paste or upload a CSV of crossings and get them ranked by share of older women stranded, with the time needed to serve 85% of them and the best single fix for each.
 
 ## How we built it
 - **Model** (TypeScript, `lib/crossing.ts`):

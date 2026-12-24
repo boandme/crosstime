@@ -1,4 +1,4 @@
-import { rankFixes } from "@/lib/crossing";
+import { GROUPS, rankFixes, timeToServe } from "@/lib/crossing";
 import { parseCrossingsCsv } from "@/lib/csv";
 
 export async function POST(req: Request) {
@@ -13,6 +13,8 @@ export async function POST(req: Request) {
       name: c.name ?? "Unnamed crossing",
       lengthFt: r.base.lengthFt,
       totalS: r.base.totalS,
+      /** seconds of WALK + clearance for 85% of women 65+ to finish */
+      needS: (() => { const t = timeToServe(c, GROUPS[0], 0.85); return t === null ? null : Math.ceil(t); })(),
       women: r.base.groups[0].failStart,
       men: r.base.groups[1].failStart,
       best: best ? { name: best.name, women: best.groups[0].failStart, addedS: best.addedS } : null,
