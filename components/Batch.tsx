@@ -30,7 +30,7 @@ export function Batch() {
           <button className="btn btn-primary" onClick={() => run(text)}>Rank crossings</button>
           <label className="btn btn-ghost cursor-pointer">Choose a CSV file<input type="file" accept=".csv,text/csv" className="sr-only" onChange={async (e) => { const f = e.target.files?.[0]; if (f) { const t = await f.text(); setText(t); run(t); } }} /></label>
         </div>
-        <p className="text-xs text-muted">Columns: {CSV_HEADER}</p>
+        <p className="break-all text-xs text-muted">Columns: {CSV_HEADER}</p>
         {err && <p role="status" className="text-sm text-warn">{err}</p>}
       </div>
       {rows && (
