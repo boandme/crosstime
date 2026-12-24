@@ -30,6 +30,10 @@ export default function Method() {
       </p>
       <h2 className="mt-8 text-xl font-semibold">4. Share stranded</h2>
       <Eq>stepping off at WALK: P(v &lt; L / T)   ·   stepping off as WALK ends: P(v &lt; L / C)</Eq>
+      <p className="mt-2">
+        The time a crossing would need so that 85% of a group finishes from the start of WALK uses the 15th-percentile walking speed:
+        T₈₅ = L / (mean + z₀.₁₅ · SD), where L runs to the far curb, or to the refuge island if there is one.
+      </p>
       <h2 className="mt-8 text-xl font-semibold">5. Fixes</h2>
       <p className="mt-2">
         Curb extensions remove the parking lanes from the crossing; a refuge island (6 ft or the existing median) gives a safe halfway point; a road diet
