@@ -147,7 +147,7 @@ export function Checker() {
         </details>
       </aside>
 
-      <div className="min-w-0 space-y-6 lg:col-span-8 xl:col-span-9" aria-live="polite">
+      <div className="min-w-0 space-y-6 lg:col-span-8 xl:col-span-9 print:col-span-12 print:space-y-0" aria-live="polite">
         {!res && <p className="sheet p-4 text-muted">Working out the crossing...</p>}
         {res && women && advice && (
           <>
@@ -212,7 +212,7 @@ export function Checker() {
               </div>
             </section>
 
-            <section className="sheet print-full" aria-labelledby="td-h">
+            <section className="sheet print:hidden" aria-labelledby="td-h">
               <div className="sheet-title"><h2 id="td-h">Typical walkers against the signal</h2><p>Distance crossed, second by second</p></div>
               <div className="p-4">
                 <TimeDistance lengthFt={safeFt} farLabel={res.base.toMedianFt ? "refuge island" : "far curb"} walkS={c.walkS} totalS={res.base.totalS}
@@ -223,7 +223,7 @@ export function Checker() {
               </div>
             </section>
 
-            <section className="sheet" aria-labelledby="grp-h">
+            <section className="sheet print:hidden" aria-labelledby="grp-h">
               <div className="sheet-title"><h2 id="grp-h">Who is still in the road</h2><p>Speeds for adults 65+ from Asher et al. (2012)</p></div>
               <div className="overflow-x-auto">
                 <table className="w-full text-[15px]">
@@ -267,7 +267,7 @@ export function Checker() {
                 </table>
               </div>
             </section>
-            <p className="print-only text-xs">Estimated with CrossTime from published walking speeds (Asher et al., Age and Ageing 2012) and common timing conventions (Maryland SHA, Ch. 11). A planning aid, not a traffic engineering study.</p>
+            <p className="print-only mt-2 text-xs">Estimated with CrossTime from published walking speeds (Asher et al., Age and Ageing 2012) and common timing conventions (Maryland SHA, Ch. 11). A planning aid, not a traffic engineering study.</p>
           </>
         )}
       </div>
