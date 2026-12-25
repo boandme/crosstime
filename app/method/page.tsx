@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = { title: "Method · CrossTime" };
 function Eq({ children }: { children: React.ReactNode }) {
-  return <p className="num my-4 overflow-x-auto border border-line bg-sheet px-4 py-3 text-[15px]">{children}</p>;
+  return <p className="num my-4 overflow-x-auto whitespace-pre-wrap border border-line bg-sheet px-4 py-3 text-[15px]">{children}</p>;
 }
 export default function Method() {
   return (

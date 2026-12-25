@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Overpass, Overpass_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import Link from "next/link";
 import { Logo } from "@/components/Logo";
 import "./globals.css";
 
-const overpass = Overpass({ subsets: ["latin"], weight: ["400", "600", "700", "800"], variable: "--font-overpass", display: "swap" });
-const overpassMono = Overpass_Mono({ subsets: ["latin"], weight: ["400", "600", "700"], variable: "--font-overpass-mono", display: "swap" });
+const overpass = localFont({ src: "./fonts/overpass.woff2", weight: "100 900", variable: "--font-overpass", display: "swap" });
+const overpassMono = localFont({ src: "./fonts/overpass-mono.woff2", weight: "300 700", variable: "--font-overpass-mono", display: "swap" });
 
 export const metadata: Metadata = {
   title: "CrossTime: crosswalk timing for the people who actually use it",
