@@ -1,3 +1,4 @@
+import { guidanceCheck } from "./guidance";
 import { GROUPS, rankFixes, timeToServe, type Crossing } from "./crossing";
 
 export interface Advice {
@@ -46,6 +47,11 @@ export function cityNote(c: Crossing, a: Advice, link: string): string {
     "",
     `The crossing is ${Math.round(base.lengthFt)} ft curb to curb. The signal gives WALK ${c.walkS} s plus flashing DON'T WALK ${base.clearanceS} s (timed at ${c.clearanceFtPerS} ft/s).`,
     `At measured walking speeds for older adults (Asher et al. 2012), about ${pct(a.stranded)} of women over 65 who step off as WALK begins are still in the road${base.toMedianFt ? " (short of the refuge island)" : ""} when cross traffic gets a green.`,
+    ...(a.ok
+      ? []
+      : [guidanceCheck(c).meetsAll
+          ? "This timing meets the three pedestrian timing checks in the MUTCD (Section 4I.06), so meeting the manual is not enough here."
+          : "This timing also falls short of the pedestrian timing checks in the MUTCD (Section 4I.06)."]),
     "",
     a.ask,
   ];

@@ -79,11 +79,13 @@ describe("note to the city", () => {
     expect(note).toContain(a.ask);
     expect(note).toContain(`WALK of ${c.walkS + a.extraWalkS!} s`);
     expect(note.trim().endsWith("https://example.org/check?x=1")).toBe(true);
+    expect(note).toContain("meets the three pedestrian timing checks in the MUTCD");
   });
   it("leaves out the extra-WALK line when the timing already serves 85%", () => {
     const c = { ...EXAMPLES[2], walkS: 25 };
     const note = cityNote(c, advise(c), "u");
     expect(note).not.toContain("WALK of");
     expect(note).toMatch(/Keep the current timing/);
+    expect(note).not.toContain("MUTCD");
   });
 });
