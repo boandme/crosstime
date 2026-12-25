@@ -18,7 +18,8 @@ It is for city traffic engineers, and for the older-adult advocates who ask them
 - **What to do first.** The change that helps most without adding signal time, the WALK that would serve 85% with the street as built, and one
   sentence to put to the city.
 - **Share and print.** The address bar always holds the crossing, so a link opens it exactly. "Print timing sheet" gives a one-page summary
-  with the inputs, result and ranked fixes.
+  with the inputs, result and ranked fixes. "Copy a note to the city" puts a short request on the clipboard, ready for a 311
+  form or an email to the traffic engineer: the crossing, the finding, what to ask for and the link.
 - **Rank crossings.** Paste or upload a CSV of crossings and get them ranked, each linked to its full check, and download the ranked list as CSV.
 
 ## How it works

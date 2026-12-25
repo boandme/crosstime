@@ -36,3 +36,20 @@ export function advise(c: Crossing): Advice {
   else ask = `Ask the city to review the pedestrian timing at this crossing.`;
   return { ok, stranded, first, extraWalkS, ask };
 }
+
+/** A short note an advocate can paste into a 311 request or an email to the city's traffic engineer. */
+export function cityNote(c: Crossing, a: Advice, link: string): string {
+  const base = rankFixes(c).base;
+  const where = c.name?.trim() || "the crossing in the link below";
+  const lines = [
+    `Pedestrian signal timing at ${where}`,
+    "",
+    `The crossing is ${Math.round(base.lengthFt)} ft curb to curb. The signal gives WALK ${c.walkS} s plus flashing DON'T WALK ${base.clearanceS} s (timed at ${c.clearanceFtPerS} ft/s).`,
+    `At measured walking speeds for older adults (Asher et al. 2012), about ${pct(a.stranded)} of women over 65 who step off as WALK begins are still in the road${base.toMedianFt ? " (short of the refuge island)" : ""} when cross traffic gets a green.`,
+    "",
+    a.ask,
+  ];
+  if (!a.ok && a.extraWalkS) lines.push(`With the street as built, a WALK of ${c.walkS + a.extraWalkS} s instead of ${c.walkS} s would let 85% of women over 65 finish.`);
+  lines.push("", `The full check, with its method and sources: ${link}`);
+  return lines.join("\n");
+}

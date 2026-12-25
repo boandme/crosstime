@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { advise } from "@/lib/advice";
+import { advise, cityNote } from "@/lib/advice";
 import { crossingToQuery, crossingFromQuery } from "@/lib/share";
 import { EXAMPLES, GROUPS, evaluate, positionAtGreenFt, timeToServe } from "@/lib/crossing";
 
@@ -65,5 +65,25 @@ describe("ranked CSV export", () => {
     expect(lines).toHaveLength(3);
     expect(lines[1]).toBe('1,"Elm St, 3rd Ave",64,26,38,43,31,Pedestrian refuge island,5,0');
     expect(lines[2]).toBe("2,Main St,38,18,,10,5,,,");
+  });
+});
+
+describe("note to the city", () => {
+  it("names the crossing, the finding, the ask and the link", () => {
+    const c = EXAMPLES[0];
+    const a = advise(c);
+    const note = cityNote(c, a, "https://example.org/check?x=1");
+    expect(note.split("\n")[0]).toContain(c.name!);
+    expect(note).toContain(`WALK ${c.walkS} s`);
+    expect(note).toContain(`${Math.round(a.stranded * 100)}% of women over 65`);
+    expect(note).toContain(a.ask);
+    expect(note).toContain(`WALK of ${c.walkS + a.extraWalkS!} s`);
+    expect(note.trim().endsWith("https://example.org/check?x=1")).toBe(true);
+  });
+  it("leaves out the extra-WALK line when the timing already serves 85%", () => {
+    const c = { ...EXAMPLES[2], walkS: 25 };
+    const note = cityNote(c, advise(c), "u");
+    expect(note).not.toContain("WALK of");
+    expect(note).toMatch(/Keep the current timing/);
   });
 });

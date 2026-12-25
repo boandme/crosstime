@@ -3,7 +3,7 @@ import { apiFetch } from "@/lib/api-client";
 import { useEffect, useRef, useState } from "react";
 import { CrossingDiagram, TimeDistance } from "./CrossingDiagram";
 import { EXAMPLES, GROUPS, positionAtGreenFt, timeToServe, zOf, type Crossing } from "@/lib/crossing";
-import { advise } from "@/lib/advice";
+import { advise, cityNote } from "@/lib/advice";
 import { crossingFromQuery, crossingToQuery } from "@/lib/share";
 
 interface GroupResult { key: string; name: string; failStart: number; failLate: number; medianShortS: number; neededSpeed: number }
@@ -51,6 +51,7 @@ export function Checker() {
   const [you, setYou] = useState<number | null>(null);
   const [res, setRes] = useState<Res | null>(null);
   const [copied, setCopied] = useState(false);
+  const [noteCopied, setNoteCopied] = useState(false);
   const [today, setToday] = useState("");
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const loaded = useRef(false);
@@ -70,6 +71,7 @@ export function Checker() {
   useEffect(() => {
     if (loaded.current) window.history.replaceState(null, "", `${window.location.pathname}?${crossingToQuery(c)}`);
     setCopied(false);
+    setNoteCopied(false);
     clearTimeout(timer.current);
     const ctrl = new AbortController();
     timer.current = setTimeout(() => {
@@ -87,7 +89,11 @@ export function Checker() {
     </div>
   );
   const copyLink = async () => {
-    try { await navigator.clipboard.writeText(window.location.href); setCopied(true); } catch { setCopied(false); }
+    try { await navigator.clipboard.writeText(window.location.href); setCopied(true); setNoteCopied(false); } catch { setCopied(false); }
+  };
+  const copyNote = async () => {
+    if (!res || !advice) return;
+    try { await navigator.clipboard.writeText(cityNote(res.crossing, advice, window.location.href)); setNoteCopied(true); setCopied(false); } catch { setNoteCopied(false); }
   };
   const women = res?.base.groups.find((g) => g.key === "older-women");
   const advice = res ? advise(res.crossing) : null;
@@ -196,6 +202,7 @@ export function Checker() {
                   <div className="no-print flex flex-wrap gap-3 pt-2">
                     <button type="button" className="btn btn-primary" onClick={() => window.print()}>Print timing sheet</button>
                     <button type="button" className="btn btn-ghost" onClick={copyLink}>{copied ? "Link copied" : "Copy link to this crossing"}</button>
+                    <button type="button" className="btn btn-ghost" onClick={copyNote}>{noteCopied ? "Note copied" : "Copy a note to the city"}</button>
                   </div>
                 </div>
               </div>
