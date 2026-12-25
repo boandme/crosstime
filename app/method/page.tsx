@@ -39,6 +39,12 @@ export default function Method() {
         turns four lanes into three; timing fixes use 3.0 ft/s clearance or add 5 s of WALK. Each fix is re-scored. Its cost is the change in pedestrian
         phase length per cycle, which affects vehicle delay. Shorter crossings shorten the clearance, so geometric fixes can save time.
       </p>
+      <h2 className="mt-8 text-xl font-bold border-t border-line pt-6">What to do first, and where people are</h2>
+      <p className="mt-2">
+        The recommended first change is the single fix that leaves the fewest women over 65 in the road without adding signal time. If none
+        brings the share to 15% or less, the advice adds the extra WALK that would: T₈₅ minus the current WALK plus clearance, rounded up.
+        The plan view marks how far the 15th-percentile walker (women 65+, about 0.52 m/s) has gone when cross traffic gets a green.
+      </p>
       <h2 className="mt-8 text-xl font-bold border-t border-line pt-6">Checks</h2>
       <ul className="mt-2 list-disc space-y-1.5 pl-6">
         <li>The normal CDF and its inverse agree, and the derived SDs reproduce Asher et al.&apos;s 93% and 84% exactly.</li>
