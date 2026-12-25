@@ -4,7 +4,7 @@ import { parseCrossing } from "@/lib/validate";
 export async function POST(req: Request) {
   let b: Record<string, unknown>;
   try {
-    b = await req.json();
+    b = (await req.json()) ?? {};
   } catch {
     return Response.json({ ok: false, error: "Request body must be JSON." }, { status: 400 });
   }
