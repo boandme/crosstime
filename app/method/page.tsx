@@ -35,7 +35,7 @@ export default function Method() {
       </p>
       <h2 className="mt-8 text-xl font-bold border-t border-line pt-6">Fixes</h2>
       <p className="mt-2">
-        Curb extensions remove the parking lanes from the crossing; a refuge island (6 ft or the existing median) gives a safe halfway point; a road diet
+        Curb extensions remove the parking lanes from the crossing; a refuge island (6 ft or the existing median) gives a safe halfway point, and an island narrower than 6 ft is not counted as one (NACTO Urban Street Design Guide; FHWA Traffic Calming ePrimer); a road diet
         turns four lanes into three; timing fixes use 3.0 ft/s clearance or add 5 s of WALK. Each fix is re-scored. Its cost is the change in pedestrian
         phase length per cycle, which affects vehicle delay. Shorter crossings shorten the clearance, so geometric fixes can save time.
       </p>

@@ -62,12 +62,15 @@ export const GROUPS: Group[] = [
   { key: "older-men", name: "Men 65+", mean: 0.9, sd: sdFromShareBelow(0.9, 1.2, 0.84), source: "Asher et al. 2012" },
 ];
 
+/** A raised island narrower than this is no safe place to wait with a walker or a wheelchair (NACTO Urban Street Design Guide: at least 6 ft; FHWA Traffic Calming ePrimer: at least 6 ft to serve as a refuge). */
+export const MIN_REFUGE_FT = 6;
+
 export function crossingLengthFt(c: Crossing): { total: number; toMedian: number | null } {
   const parking = c.curbExtensions ? 0 : c.parkingLanes * c.parkingWidthFt;
   const lanes = c.travelLanes * c.laneWidthFt + c.bikeLanes * c.bikeWidthFt + parking;
   const median = c.median === "none" ? 0 : c.medianWidthFt;
   const total = lanes + median;
-  return { total, toMedian: c.median === "refuge" ? lanes / 2 : null };
+  return { total, toMedian: c.median === "refuge" && c.medianWidthFt >= MIN_REFUGE_FT ? lanes / 2 : null };
 }
 
 export function clearanceS(lengthFt: number, ftPerS: number): number {
@@ -130,7 +133,7 @@ export const FIXES: Fix[] = [
     key: "refuge",
     name: "Pedestrian refuge island",
     detail: "A raised median island (6 ft) where slower walkers can wait safely halfway.",
-    applies: (c) => c.median !== "refuge" && c.travelLanes >= 3,
+    applies: (c) => !(c.median === "refuge" && c.medianWidthFt >= MIN_REFUGE_FT) && c.travelLanes >= 3,
     apply: (c) => ({ ...c, median: "refuge", medianWidthFt: Math.max(6, c.median === "painted" ? c.medianWidthFt : 6) }),
   },
   {

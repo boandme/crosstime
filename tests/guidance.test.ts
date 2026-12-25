@@ -43,3 +43,18 @@ describe("ranked CSV with the guidance column", () => {
     expect(csv.split("\n")[2].endsWith(",no")).toBe(true);
   });
 });
+
+import { crossingLengthFt, rankFixes, MIN_REFUGE_FT } from "@/lib/crossing";
+describe("refuge width", () => {
+  const narrow = { ...arterial, median: "refuge" as const, medianWidthFt: 4 };
+  it("an island narrower than 6 ft is not counted as a safe stop", () => {
+    expect(MIN_REFUGE_FT).toBe(6);
+    expect(crossingLengthFt(narrow).toMedian).toBeNull();
+    expect(crossingLengthFt({ ...narrow, medianWidthFt: 6 }).toMedian).not.toBeNull();
+  });
+  it("a narrow island still gets the refuge fix offered, at 6 ft", () => {
+    const fix = rankFixes(narrow).fixes.find((f) => f.key === "refuge");
+    expect(fix).toBeDefined();
+    expect(fix!.lengthFt).toBeGreaterThanOrEqual(crossingLengthFt(narrow).total);
+  });
+});

@@ -2,7 +2,7 @@
 import { apiFetch } from "@/lib/api-client";
 import { useEffect, useRef, useState } from "react";
 import { CrossingDiagram, TimeDistance } from "./CrossingDiagram";
-import { EXAMPLES, GROUPS, positionAtGreenFt, timeToServe, zOf, type Crossing } from "@/lib/crossing";
+import { EXAMPLES, GROUPS, MIN_REFUGE_FT, positionAtGreenFt, timeToServe, zOf, type Crossing } from "@/lib/crossing";
 import { advise, cityNote } from "@/lib/advice";
 import { crossingFromQuery, crossingToQuery } from "@/lib/share";
 import { guidanceCheck } from "@/lib/guidance";
@@ -135,6 +135,7 @@ export function Checker() {
               </select>
             </div>
             {c.median !== "none" && numField("medianWidthFt", "Median width, ft", 2, 30)}
+            {c.median === "refuge" && c.medianWidthFt < MIN_REFUGE_FT && <p className="text-[15px] font-semibold text-warn">A refuge narrower than {MIN_REFUGE_FT} ft is too tight to wait on with a walker or wheelchair, so CrossTime doesn&apos;t count it as a safe stop.</p>}
             <label className="flex min-h-11 items-center gap-3 font-semibold"><input type="checkbox" className="h-5 w-5 accent-brand" checked={c.curbExtensions} onChange={(e) => set("curbExtensions", e.target.checked)} />Curb extensions at the corners</label>
             <fieldset className="grid grid-cols-2 gap-3 border-t border-hair pt-4">
               <legend className="sr-only">Pedestrian signal</legend>
