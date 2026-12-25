@@ -10,7 +10,9 @@ export async function POST(req: Request) {
   if (!rows.length) return Response.json({ ok: false, error: "No valid rows found. Check the header and columns." }, { status: 400 });
   const out = rows.map((c) => {
     const r = rankFixes(c);
-    const best = r.fixes[0];
+    // a fix that doesn't lower the share by at least one point (in whole percents) isn't worth naming
+    const top = r.fixes[0];
+    const best = top && Math.round(top.groups[0].failStart * 100) < Math.round(r.base.groups[0].failStart * 100) ? top : undefined;
     return {
       name: c.name ?? "Unnamed crossing",
       /** query string that opens this crossing in the checker */

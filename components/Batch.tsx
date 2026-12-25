@@ -28,7 +28,7 @@ export function Batch() {
   return (
     <div className="space-y-6">
       <section className="sheet" aria-labelledby="csv-h">
-        <div className="sheet-title"><h2 id="csv-h">Your crossings</h2><p>A fictional example list is loaded and ranked below</p></div>
+        <div className="sheet-title"><h2 id="csv-h">Your crossings</h2><p>{text === SAMPLE ? "A fictional example list is loaded and ranked below" : "Your list"}</p></div>
         <div className="space-y-4 p-4">
           <label className="label" htmlFor="csv">One crossing per line, as CSV</label>
           <textarea id="csv" className="field mono h-44 text-sm" value={text} onChange={(e) => setText(e.target.value)} spellCheck={false} />
@@ -37,9 +37,9 @@ export function Batch() {
             <label className="btn btn-ghost cursor-pointer focus-within:outline-3 focus-within:outline-mark">Open a CSV file<input type="file" accept=".csv,text/csv" className="sr-only" onChange={async (e) => { const f = e.target.files?.[0]; if (f) { const t = await f.text(); setText(t); run(t); } }} /></label>
           </div>
           <details className="text-[15px]">
-            <summary className="cursor-pointer font-semibold hover:underline">Column order</summary>
+            <summary className="cursor-pointer font-semibold hover:underline">Columns</summary>
             <p className="mono mt-2 break-all text-sm text-muted">{CSV_HEADER}</p>
-            <p className="mt-2 text-muted">median is none, painted or refuge; curb_extensions is yes or no; clearance_ft_per_s is usually 3.5.</p>
+            <p className="mt-2 text-muted">median is none, painted or refuge (raised or island also mean a refuge); curb_extensions is yes or no; clearance_ft_per_s is usually 3.5. With these names in a header row the columns can come in any order, as a spreadsheet exports them; commas or semicolons, and names in quotes, are fine.</p>
           </details>
           {err && <p role="status" className="font-semibold text-warn">{err}</p>}
         </div>

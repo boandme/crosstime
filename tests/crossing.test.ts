@@ -74,3 +74,26 @@ describe("timeToServe", () => {
     expect(need).toBeGreaterThan(base.totalS);
   });
 });
+
+describe("planner CSV from a spreadsheet", () => {
+  it("keeps a quoted name with a comma in one field", () => {
+    const r = parseCrossingsCsv(`${CSV_HEADER}\n"Main St, at 5th Ave",4,11,2,0,painted,4,no,7,3.5`);
+    expect(r.skipped).toEqual([]);
+    expect(r.rows[0]).toMatchObject({ name: "Main St, at 5th Ave", travelLanes: 4, median: "painted", walkS: 7 });
+  });
+  it("reads columns by header name in any order, with semicolons", () => {
+    const head = "walk_s;name;travel_lanes;lane_width_ft;parking_lanes;bike_lanes;median;median_width_ft;curb_extensions;clearance_ft_per_s";
+    const r = parseCrossingsCsv(`\uFEFF${head}\n10;Oak & 9th;2;11;0;1;Raised island;8;yes;3`);
+    expect(r.rows[0]).toMatchObject({ name: "Oak & 9th", walkS: 10, travelLanes: 2, bikeLanes: 1, median: "refuge", medianWidthFt: 8, curbExtensions: true, clearanceFtPerS: 3 });
+  });
+});
+
+import { POST as batchPost } from "@/app/api/batch/route.api";
+describe("batch best fix", () => {
+  it("names no fix for a crossing that already serves almost everyone", async () => {
+    const res = await batchPost(new Request("http://x/api/batch", { method: "POST", body: `${CSV_HEADER}\nOak & 9th,2,11,0,1,refuge,8,yes,10,3` }));
+    const j = await res.json();
+    expect(Math.round(j.rows[0].women * 100)).toBeLessThanOrEqual(1);
+    expect(j.rows[0].best).toBeNull();
+  });
+});

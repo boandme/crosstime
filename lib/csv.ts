@@ -3,30 +3,71 @@ import { parseCrossing } from "./validate";
 
 export const CSV_HEADER = "name,travel_lanes,lane_width_ft,parking_lanes,bike_lanes,median,median_width_ft,curb_extensions,walk_s,clearance_ft_per_s";
 
-/** Parse a planner CSV (header as CSV_HEADER). Returns crossings and the line numbers that were skipped. */
+const COLS = CSV_HEADER.split(",");
+
+/** Split one CSV line, honouring double quotes ("Main St, at 5th" stays one field). */
+export function splitCsvLine(line: string, sep = ","): string[] {
+  const out: string[] = [];
+  let cur = "";
+  let q = false;
+  for (let i = 0; i < line.length; i++) {
+    const c = line[i];
+    if (q) {
+      if (c === '"' && line[i + 1] === '"') { cur += '"'; i++; }
+      else if (c === '"') q = false;
+      else cur += c;
+    } else if (c === '"') q = true;
+    else if (c === sep) { out.push(cur.trim()); cur = ""; }
+    else cur += c;
+  }
+  out.push(cur.trim());
+  return out;
+}
+
+/** Median words a planner might use: "raised", "island" mean a refuge; "flush", "striped" a painted median. */
+const medianWord = (x: string) => {
+  const m = x.toLowerCase();
+  if (/refuge|raised|island|curbed/.test(m)) return "refuge";
+  if (/paint|flush|strip/.test(m)) return "painted";
+  return "none";
+};
+
+/**
+ * Parse a planner CSV. With a header row the columns may come in any order (names as CSV_HEADER);
+ * without one they must follow CSV_HEADER. Commas or semicolons, quoted fields allowed.
+ * Returns crossings and the line numbers that were skipped.
+ */
 export function parseCrossingsCsv(text: string): { rows: Crossing[]; skipped: number[] } {
-  const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+  const lines = text.replace(/^\uFEFF/, "").split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
   const rows: Crossing[] = [];
   const skipped: number[] = [];
+  const sep = lines[0] && lines[0].split(";").length > lines[0].split(",").length ? ";" : ",";
+  let idx: number[] = COLS.map((_, k) => k);
   lines.forEach((line, i) => {
-    if (i === 0 && /name/i.test(line)) return;
-    const f = line.split(",").map((x) => x.trim());
+    const f = splitCsvLine(line, sep);
+    if (i === 0 && /name/i.test(line)) {
+      const head = f.map((h) => h.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, ""));
+      const found = COLS.map((c) => head.indexOf(c));
+      if (found.every((k) => k >= 0)) idx = found;
+      return;
+    }
     if (f.length < 10) return skipped.push(i + 1);
+    const g = (c: number) => f[idx[c]] ?? "";
     const num = (x: string) => (x === "" ? undefined : Number(x));
-    const vals = [1, 2, 3, 4, 6, 8, 9].map((k) => num(f[k]));
+    const vals = [1, 2, 3, 4, 6, 8, 9].map((k) => num(g(k)));
     if (vals.some((v) => v !== undefined && !Number.isFinite(v))) return skipped.push(i + 1);
     rows.push(
       parseCrossing({
-        name: f[0],
-        travelLanes: num(f[1]),
-        laneWidthFt: num(f[2]),
-        parkingLanes: num(f[3]),
-        bikeLanes: num(f[4]),
-        median: f[5].toLowerCase(),
-        medianWidthFt: num(f[6]),
-        curbExtensions: /^(y|yes|true|1)$/i.test(f[7]),
-        walkS: num(f[8]),
-        clearanceFtPerS: num(f[9]),
+        name: g(0),
+        travelLanes: num(g(1)),
+        laneWidthFt: num(g(2)),
+        parkingLanes: num(g(3)),
+        bikeLanes: num(g(4)),
+        median: medianWord(g(5)),
+        medianWidthFt: num(g(6)),
+        curbExtensions: /^(y|yes|true|1)$/i.test(g(7)),
+        walkS: num(g(8)),
+        clearanceFtPerS: num(g(9)),
       }),
     );
   });
