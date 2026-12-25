@@ -19,6 +19,7 @@ interface Res {
 
 const pct = (x: number) => `${Math.round(x * 100)}%`;
 const COLORS = ["#b93c0b", "#1d2126", "#0f6b45"];
+const outOfRange = (v: number, min: number, max: number) => !Number.isFinite(v) || v < min || v > max;
 const secs = (s: number) => (s > 0 ? `+${s} s per cycle` : s < 0 ? `saves ${-s} s per cycle` : "no signal time");
 
 function WalkTest({ onSpeed }: { onSpeed: (v: number | null) => void }) {
@@ -86,7 +87,12 @@ export function Checker() {
   const numField = (k: keyof Crossing, label: string, min: number, max: number, step = 1) => (
     <div>
       <label className="label" htmlFor={`f-${k}`}>{label}</label>
-      <input id={`f-${k}`} type="number" inputMode="decimal" className="field" min={min} max={max} step={step} value={c[k] as number} onChange={(e) => set(k, Number(e.target.value) as never)} />
+      <input id={`f-${k}`} type="number" inputMode="decimal" className="field" min={min} max={max} step={step} value={c[k] as number} aria-describedby={outOfRange(c[k] as number, min, max) ? `w-${k}` : undefined} onChange={(e) => set(k, Number(e.target.value) as never)} />
+      {outOfRange(c[k] as number, min, max) && (
+        <p id={`w-${k}`} className="mt-1 text-[14px] font-semibold text-warn">
+          Counted as {res?.crossing[k] as number ?? (Number(c[k]) < min ? min : max)} (it takes {min} to {max}).{/Ft$/.test(String(k)) && Number(c[k]) > 1.5 && Number(c[k]) < 6 ? ` Widths are in feet: ${Number(c[k])} m is about ${Math.round(Number(c[k]) * 3.281)} ft.` : ""}
+        </p>
+      )}
     </div>
   );
   const copyLink = async () => {
@@ -162,8 +168,9 @@ export function Checker() {
           <>
             <div className="print-only mb-4 border-b-2 border-ink pb-2">
               <p className="text-xl font-extrabold">CrossTime crossing timing sheet: {title}</p>
-              <p className="mono text-sm">{today} · {c.travelLanes} lanes × {c.laneWidthFt} ft · parking {c.parkingLanes} · bike {c.bikeLanes} · median {c.median}{c.median !== "none" ? ` ${c.medianWidthFt} ft` : ""} · curb extensions {c.curbExtensions ? "yes" : "no"} · WALK {c.walkS} s · clearance at {c.clearanceFtPerS} ft/s</p>
-              <p className="text-sm">{(() => { const g = guidanceCheck(c); return `Federal timing guidance (MUTCD 11th ed., Section 4I.06): ${g.meetsAll ? "meets all three pedestrian timing checks" : `short of ${g.items.filter((i) => i.status === "short").map((i) => i.rule.toLowerCase()).join(" and ")}`}.`; })()}</p>
+              {/* the values as counted (out-of-range entries are clamped), so the sheet matches its numbers */}
+              <p className="mono text-sm">{today} · {res.crossing.travelLanes} lanes × {res.crossing.laneWidthFt} ft · parking {res.crossing.parkingLanes} · bike {res.crossing.bikeLanes} · median {res.crossing.median}{res.crossing.median !== "none" ? ` ${res.crossing.medianWidthFt} ft` : ""} · curb extensions {res.crossing.curbExtensions ? "yes" : "no"} · WALK {res.crossing.walkS} s · clearance at {res.crossing.clearanceFtPerS} ft/s</p>
+              <p className="text-sm">{(() => { const g = guidanceCheck(res.crossing); return `Federal timing guidance (MUTCD 11th ed., Section 4I.06): ${g.meetsAll ? "meets all three pedestrian timing checks" : `short of ${g.items.filter((i) => i.status === "short").map((i) => i.rule.toLowerCase()).join(" and ")}`}.`; })()}</p>
             </div>
 
             <section className="sheet" aria-labelledby="res-h">
@@ -184,7 +191,7 @@ export function Checker() {
                 ))}
               </dl>
               <p className="border-t border-hair px-4 py-3 text-[15px] text-muted sm:px-6">
-                WALK {c.walkS} s plus flashing DON&apos;T WALK {res.base.clearanceS} s (timed at {c.clearanceFtPerS} ft/s). The 85% figure is the time that lets all but the slowest 15% of women over 65 finish, walking at {v15.toFixed(2)} m/s or faster.
+                WALK {res.crossing.walkS} s plus flashing DON&apos;T WALK {res.base.clearanceS} s (timed at {res.crossing.clearanceFtPerS} ft/s). The 85% figure is the time that lets all but the slowest 15% of women over 65 finish, walking at {v15.toFixed(2)} m/s or faster.
               </p>
             </section>
 
@@ -200,7 +207,7 @@ export function Checker() {
                     <p><span className="font-bold">{advice.first.name}:</span> women over 65 left in the road <span className="num font-bold">{pct(advice.stranded)} → {pct(advice.first.stranded)}</span>{advice.first.savesS > 0 ? <>, and the cycle gets <span className="num">{advice.first.savesS} s</span> shorter.</> : "."}</p>
                   )}
                   {!advice.ok && advice.extraWalkS !== null && advice.extraWalkS > 0 && (
-                    <p><span className="font-bold">Timing only:</span> WALK of <span className="num font-bold">{c.walkS + advice.extraWalkS} s</span> instead of <span className="num">{c.walkS} s</span> serves 85% of women over 65, at <span className="num">{advice.extraWalkS} s</span> more per cycle.</p>
+                    <p><span className="font-bold">Timing only:</span> WALK of <span className="num font-bold">{res.crossing.walkS + advice.extraWalkS} s</span> instead of <span className="num">{res.crossing.walkS} s</span> serves 85% of women over 65, at <span className="num">{advice.extraWalkS} s</span> more per cycle.</p>
                   )}
                   <div className="no-print flex flex-wrap gap-3 pt-2">
                     <button type="button" className="btn btn-primary" onClick={() => window.print()}>Print timing sheet</button>
@@ -226,7 +233,7 @@ export function Checker() {
             <section className="sheet print:hidden" aria-labelledby="td-h">
               <div className="sheet-title"><h2 id="td-h">Typical walkers against the signal</h2><p>Distance crossed, second by second</p></div>
               <div className="p-4">
-                <TimeDistance lengthFt={safeFt} farLabel={res.base.toMedianFt ? "refuge island" : "far curb"} walkS={c.walkS} totalS={res.base.totalS}
+                <TimeDistance lengthFt={safeFt} farLabel={res.base.toMedianFt ? "refuge island" : "far curb"} walkS={res.crossing.walkS} totalS={res.base.totalS}
                   walkers={[
                     ...res.groupsInfo.map((g, i) => ({ name: `${g.name}, ${g.key === "you" ? "" : "average "}${g.mean.toFixed(2)} m/s`, speed: g.mean, color: COLORS[i % 3] })),
                     { name: `Slowest 15% of women 65+, ${v15.toFixed(2)} m/s`, speed: v15, color: "#b93c0b", dashed: true },
