@@ -99,7 +99,7 @@ export function Checker() {
 
   return (
     <div className="grid gap-6 lg:grid-cols-12">
-      <aside className="no-print min-w-0 space-y-4 lg:col-span-4 xl:col-span-3">
+      <aside id="inputs" className="no-print order-2 min-w-0 space-y-4 lg:order-none lg:col-span-4 xl:col-span-3">
         <form className="sheet" onSubmit={(e) => e.preventDefault()} aria-labelledby="in-h">
           <div className="sheet-title"><h2 id="in-h">The crossing as built</h2></div>
           <div className="space-y-4 p-4">
@@ -147,7 +147,7 @@ export function Checker() {
         </details>
       </aside>
 
-      <div className="min-w-0 space-y-6 lg:col-span-8 xl:col-span-9 print:col-span-12 print:space-y-0" aria-live="polite">
+      <div className="order-1 min-w-0 space-y-6 lg:order-none lg:col-span-8 xl:col-span-9 print:col-span-12 print:space-y-0" aria-live="polite">
         {!res && <p className="sheet p-4 text-muted">Working out the crossing...</p>}
         {res && women && advice && (
           <>
@@ -158,7 +158,7 @@ export function Checker() {
 
             <section className="sheet" aria-labelledby="res-h">
               <div className={`border-b-4 px-4 py-4 sm:px-6 ${advice.ok ? "border-brand" : "border-coral"}`}>
-                <p className="text-[15px] font-semibold text-muted">{title}</p>
+                <p className="flex flex-wrap justify-between gap-2 text-[15px] font-semibold text-muted"><span>{title}</span><a href="#inputs" className="link no-print lg:hidden">Change the crossing</a></p>
                 <h2 id="res-h" className="mt-1 text-2xl font-extrabold leading-snug sm:text-[1.75rem]">
                   About <span className="num text-coral">{pct(women.failStart)}</span> of women over 65 are still in the road{res.base.toMedianFt ? " (short of the refuge island)" : ""} when cross traffic gets a green, even stepping off as WALK begins.
                 </h2>
