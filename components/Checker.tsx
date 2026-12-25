@@ -147,8 +147,9 @@ export function Checker() {
         </details>
       </aside>
 
-      <div className="order-1 min-w-0 space-y-6 lg:order-none lg:col-span-8 xl:col-span-9 print:col-span-12 print:space-y-0" aria-live="polite">
+      <div className="order-1 min-w-0 space-y-6 lg:order-none lg:col-span-8 xl:col-span-9 print:col-span-12 print:space-y-0">
         {!res && <p className="sheet p-4 text-muted">Working out the crossing...</p>}
+        <p className="sr-only" aria-live="polite">{res && women ? `${pct(women.failStart)} of women over 65 still in the road. ${advice ? advice.ask : ""}` : ""}</p>
         {res && women && advice && (
           <>
             <div className="print-only mb-4 border-b-2 border-ink pb-2">
