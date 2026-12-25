@@ -1,6 +1,7 @@
 import { GROUPS, rankFixes, timeToServe } from "@/lib/crossing";
 import { parseCrossingsCsv } from "@/lib/csv";
 import { crossingToQuery } from "@/lib/share";
+import { guidanceCheck } from "@/lib/guidance";
 
 export async function POST(req: Request) {
   const text = await req.text();
@@ -20,6 +21,8 @@ export async function POST(req: Request) {
       needS: (() => { const t = timeToServe(c, GROUPS[0], 0.85); return t === null ? null : Math.ceil(t); })(),
       women: r.base.groups[0].failStart,
       men: r.base.groups[1].failStart,
+      /** WALK and clearance meet the three timing checks of MUTCD Section 4I.06 */
+      meetsGuidance: guidanceCheck(c).meetsAll,
       best: best ? { name: best.name, women: best.groups[0].failStart, addedS: best.addedS } : null,
     };
   });

@@ -45,11 +45,23 @@ export default function Method() {
         brings the share to 15% or less, the advice adds the extra WALK that would: T₈₅ minus the current WALK plus clearance, rounded up.
         The plan view marks how far the 15th-percentile walker (women 65+, about 0.52 m/s) has gone when cross traffic gets a green.
       </p>
+      <h2 className="mt-8 text-xl font-bold border-t border-line pt-6">Federal timing guidance</h2>
+      <Eq>clearance ≥ ⌈ L / 3.5 ⌉   ·   WALK ≥ 7 s (4 s allowed)   ·   WALK + clearance ≥ ⌈ (L + 6) / 3 ⌉</Eq>
+      <p>
+        The three pedestrian timing checks of the federal MUTCD, 11th edition (2023), Section 4I.06: paragraph 7 (clearance at 3.5 ft/s for
+        someone who steps off as WALK ends), paragraphs 11 and 12 (WALK of at least 7 s, or as short as 4 s where pedestrian volumes and
+        characteristics allow), and paragraph 14 (WALK plus clearance lets someone who leaves a point 6 ft behind the curb as WALK begins reach the
+        far side at 3 ft/s, with any extra time added to the WALK). All three are Guidance, not Standards. L is curb to curb as CrossTime measures
+        it, or to the refuge island. When a crossing falls short, the shortest timing that meets all three is scored too, so you can see how many
+        older walkers that timing would still leave in the road. Paragraph 10 adds that a walking speed below 3.5 ft/s should be considered where
+        slower walkers routinely use the crossing.
+      </p>
       <h2 className="mt-8 text-xl font-bold border-t border-line pt-6">Checks</h2>
       <ul className="mt-2 list-disc space-y-1.5 pl-6">
         <li>The normal CDF and its inverse agree, and the derived SDs reproduce Asher et al.&apos;s 93% and 84% exactly.</li>
         <li>Lengths add up, curb extensions remove parking, and clearance rounds up to whole seconds.</li>
         <li>Starting late is never better than starting at WALK; every fix lowers the share stranded; geometric fixes add no signal time.</li>
+        <li>The guidance check gives the 64 ft example 19 s, 7 s and 24 s needed against 19 s, 7 s and 26 s given; a 140 ft crossing needs a 9 s WALK.</li>
       </ul>
       <h2 className="mt-8 text-xl font-bold border-t border-line pt-6">Limits</h2>
       <ul className="mt-2 list-disc space-y-1.5 pl-6">
@@ -60,6 +72,7 @@ export default function Method() {
       <ol className="mt-2 list-decimal space-y-1.5 pl-6 text-sm">
         <li>Asher L, Aresu M, Falaschetti E, Mindell J. Most older pedestrians are unable to cross the road in time: a cross-sectional study. <i>Age Ageing</i> 2012. PMID 22695790.</li>
         <li>Maryland State Highway Administration. Bicycle and Pedestrian Design Guidelines, Chapter 11: Pedestrian Signs and Signals. <a className="link" href="https://roads.maryland.gov/OOTS/Chapter%2011%20-%20Ped%20Signs%20and%20Signals.pdf">roads.maryland.gov</a></li>
+        <li>Federal Highway Administration. Manual on Uniform Traffic Control Devices, 11th Edition (2023), Section 4I.06, Pedestrian Intervals and Signal Phases. <a className="link" href="https://mutcd.fhwa.dot.gov/">mutcd.fhwa.dot.gov</a></li>
       </ol>
     </article>
   );

@@ -15,12 +15,16 @@ It is for city traffic engineers, and for the older-adult advocates who ask them
 - **Check a crossing.** Lanes, parking, bike lanes, median, curb extensions, WALK seconds and clearance speed go in. Out come the share of women
   and men over 65 who can't finish, the time it would take to serve 85% of women over 65, a scale plan view showing where the slowest walkers are
   when the light changes, and a time-distance diagram.
+- **Against the federal timing guidance.** The three pedestrian timing checks of MUTCD Section 4I.06 (clearance at 3.5 ft/s, a 7 s WALK,
+  and WALK plus clearance at 3 ft/s from 6 ft behind the curb), each with the seconds given and needed, and the share of women over 65 the
+  crossing still leaves in the road when it meets them. The example arterial meets all three and still leaves 43%.
 - **What to do first.** The change that helps most without adding signal time, the WALK that would serve 85% with the street as built, and one
   sentence to put to the city.
 - **Share and print.** The address bar always holds the crossing, so a link opens it exactly. "Print timing sheet" gives a one-page summary
   with the inputs, result and ranked fixes. "Copy a note to the city" puts a short request on the clipboard, ready for a 311
   form or an email to the traffic engineer: the crossing, the finding, what to ask for and the link.
-- **Rank crossings.** Paste or upload a CSV of crossings and get them ranked, each linked to its full check, and download the ranked list as CSV.
+- **Rank crossings.** Paste or upload a CSV of crossings and get them ranked (the example list is ranked on arrival), each with its MUTCD
+  timing result and linked to its full check, and download the ranked list as CSV.
 
 ## How it works
 

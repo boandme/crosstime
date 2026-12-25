@@ -33,7 +33,7 @@ export function parseCrossingsCsv(text: string): { rows: Crossing[]; skipped: nu
   return { rows: rows.slice(0, 500), skipped };
 }
 
-export interface RankedRow { name: string; lengthFt: number; totalS: number; needS?: number | null; women: number; men: number; best: { name: string; women: number; addedS: number } | null }
+export interface RankedRow { name: string; lengthFt: number; totalS: number; needS?: number | null; women: number; men: number; best: { name: string; women: number; addedS: number } | null; meetsGuidance?: boolean }
 
 const cell = (v: string | number) => {
   const s = String(v);
@@ -42,9 +42,9 @@ const cell = (v: string | number) => {
 
 /** The ranked list as CSV, for a planner's spreadsheet or a capital-plan memo. Shares are whole percents. */
 export function rankedToCsv(rows: RankedRow[]): string {
-  const head = "rank,crossing,length_ft,ped_time_s,time_85pct_need_s,women_65_in_road_pct,men_65_in_road_pct,best_fix,women_after_best_fix_pct,best_fix_added_s";
+  const head = "rank,crossing,length_ft,ped_time_s,time_85pct_need_s,women_65_in_road_pct,men_65_in_road_pct,best_fix,women_after_best_fix_pct,best_fix_added_s,meets_mutcd_4i06_timing";
   const lines = rows.map((r, i) =>
-    [i + 1, r.name, Math.round(r.lengthFt), r.totalS, r.needS ?? "", Math.round(r.women * 100), Math.round(r.men * 100), r.best?.name ?? "", r.best ? Math.round(r.best.women * 100) : "", r.best ? r.best.addedS : ""].map(cell).join(","),
+    [i + 1, r.name, Math.round(r.lengthFt), r.totalS, r.needS ?? "", Math.round(r.women * 100), Math.round(r.men * 100), r.best?.name ?? "", r.best ? Math.round(r.best.women * 100) : "", r.best ? r.best.addedS : "", r.meetsGuidance === undefined ? "" : r.meetsGuidance ? "yes" : "no"].map(cell).join(","),
   );
   return [head, ...lines].join("\n") + "\n";
 }

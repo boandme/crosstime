@@ -1,7 +1,7 @@
 "use client";
 import { apiFetch } from "@/lib/api-client";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CSV_HEADER, rankedToCsv } from "@/lib/csv";
 
 const SAMPLE = `${CSV_HEADER}
@@ -11,7 +11,7 @@ Main St & Church St,2,11,2,0,none,0,no,7,3.5
 Harbor Blvd & 5th St,4,12,0,0,refuge,8,no,7,3.5
 Park Ave & Lake Dr,3,11,2,2,none,0,yes,7,3.0`;
 
-interface Row { name: string; query?: string; lengthFt: number; totalS: number; needS?: number | null; women: number; men: number; best: { name: string; women: number; addedS: number } | null }
+interface Row { name: string; query?: string; lengthFt: number; totalS: number; needS?: number | null; women: number; men: number; best: { name: string; women: number; addedS: number } | null; meetsGuidance?: boolean }
 const pct = (x: number) => `${Math.round(x * 100)}%`;
 
 export function Batch() {
@@ -22,11 +22,13 @@ export function Batch() {
     const r = await apiFetch("/api/batch", { method: "POST", body: t }).then((x) => x.json());
     if (r.ok) { setRows(r.rows); setErr(r.skipped.length ? `Skipped line(s) ${r.skipped.join(", ")}: they need all ten columns, with numbers where numbers go.` : null); } else { setRows(null); setErr(r.error); }
   };
+  // rank the example list straight away, so the first screen shows the result
+  useEffect(() => { run(SAMPLE); }, []);
   const worst = rows?.filter((r) => r.women > 0.15).length ?? 0;
   return (
     <div className="space-y-6">
       <section className="sheet" aria-labelledby="csv-h">
-        <div className="sheet-title"><h2 id="csv-h">Your crossings</h2><p>A fictional example list is loaded</p></div>
+        <div className="sheet-title"><h2 id="csv-h">Your crossings</h2><p>A fictional example list is loaded and ranked below</p></div>
         <div className="space-y-4 p-4">
           <label className="label" htmlFor="csv">One crossing per line, as CSV</label>
           <textarea id="csv" className="field mono h-44 text-sm" value={text} onChange={(e) => setText(e.target.value)} spellCheck={false} />
@@ -46,10 +48,10 @@ export function Batch() {
         <section className="sheet" aria-labelledby="rank-h">
           <div className="sheet-title">
             <h2 id="rank-h">Ranked, most older women left in the road first</h2>
-            <p>{worst} of {rows.length} crossings leave more than 15% in the road</p>
+            <p>{worst} of {rows.length} crossings leave more than 15% in the road{(() => { const m = rows.filter((r) => r.meetsGuidance).length; return m && worst ? `; ${m === rows.length ? "all" : m} meet the MUTCD timing checks` : ""; })()}</p>
           </div>
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[760px] text-[15px]">
+            <table className="w-full min-w-[860px] text-[15px]">
               <caption className="sr-only">Crossings ranked by share of women over 65 who can&apos;t finish in time</caption>
               <thead className="text-left text-sm text-muted">
                 <tr>
@@ -58,6 +60,7 @@ export function Batch() {
                   <th scope="col" className="px-4 py-2 font-semibold">Time given (85% need)</th>
                   <th scope="col" className="px-4 py-2 font-semibold">Women 65+ in the road</th>
                   <th scope="col" className="px-4 py-2 font-semibold">Men 65+</th>
+                  <th scope="col" className="px-4 py-2 font-semibold">MUTCD timing</th>
                   <th scope="col" className="px-4 py-2 font-semibold">Best single fix</th>
                 </tr>
               </thead>
@@ -71,6 +74,7 @@ export function Batch() {
                     <td className="px-4 py-3">{r.totalS} s{r.needS !== null && r.needS !== undefined && <span className="text-muted"> ({r.needS} s)</span>}</td>
                     <td className={`px-4 py-3 font-bold ${r.women > 0.25 ? "text-coral" : ""}`}>{pct(r.women)}</td>
                     <td className="px-4 py-3">{pct(r.men)}</td>
+                    <td className={`px-4 py-3 font-sans ${r.meetsGuidance === false ? "font-semibold text-coral" : ""}`}>{r.meetsGuidance === undefined ? "" : r.meetsGuidance ? "meets" : "short"}</td>
                     <td className="px-4 py-3 font-sans">{r.best ? <>{r.best.name} <span className="num">→ {pct(r.best.women)}</span>{r.best.addedS > 0 ? <span className="num text-muted"> (+{r.best.addedS} s)</span> : ""}</> : "none needed"}</td>
                   </tr>
                 ))}
@@ -78,7 +82,7 @@ export function Batch() {
             </table>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-hair px-4 py-3">
-            <p className="text-sm text-muted">Select a crossing name to open it in the checker, where you can print its timing sheet.</p>
+            <p className="text-sm text-muted">Select a crossing name to open it in the checker, where you can print its timing sheet. MUTCD timing is the three pedestrian timing checks of Section 4I.06; a crossing can meet them and still leave many older walkers in the road.</p>
             <button type="button" className="btn btn-ghost" onClick={() => {
               const url = URL.createObjectURL(new Blob([rankedToCsv(rows)], { type: "text/csv" }));
               const a = document.createElement("a"); a.href = url; a.download = "crosstime-ranked-crossings.csv"; a.click();

@@ -5,6 +5,7 @@ import { CrossingDiagram, TimeDistance } from "./CrossingDiagram";
 import { EXAMPLES, GROUPS, positionAtGreenFt, timeToServe, zOf, type Crossing } from "@/lib/crossing";
 import { advise, cityNote } from "@/lib/advice";
 import { crossingFromQuery, crossingToQuery } from "@/lib/share";
+import { guidanceCheck } from "@/lib/guidance";
 
 interface GroupResult { key: string; name: string; failStart: number; failLate: number; medianShortS: number; neededSpeed: number }
 interface FixRes { key: string; name: string; detail: string; lengthFt: number; addedS: number; groups: GroupResult[] }
@@ -251,6 +252,40 @@ export function Checker() {
               </div>
               <p className="border-t border-hair px-4 py-3 text-sm text-muted">Stepping off as WALK ends leaves only the flashing DON&apos;T WALK to cross in. Many people arrive mid-cycle, so the real share sits between the two columns.</p>
             </section>
+
+            {(() => {
+              const g = guidanceCheck(res.crossing);
+              const label = { meets: "meets", short: "short", allowed: "allowed" } as const;
+              return (
+                <section className="sheet print:hidden" aria-labelledby="mutcd-h">
+                  <div className="sheet-title"><h2 id="mutcd-h">Against the federal timing guidance</h2><p>MUTCD 11th edition, Section 4I.06</p></div>
+                  <p className="px-4 pt-3 text-[17px] font-semibold">
+                    {g.meetsAll
+                      ? `This timing meets all three checks, and still leaves ${pct(women.failStart)} of women over 65 in the road.`
+                      : `This timing falls short of the guidance. The shortest timing that meets it (WALK ${g.minWalk} s, ${g.minTotalS} s in all) would still leave ${pct(g.womenLeftAtMinimum)} of women over 65 in the road.`}
+                  </p>
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-[15px]">
+                      <caption className="sr-only">The crossing&apos;s timing against the three pedestrian timing checks in MUTCD Section 4I.06</caption>
+                      <thead className="text-left text-sm text-muted">
+                        <tr><th scope="col" className="px-4 py-2 font-semibold">Check</th><th scope="col" className="px-4 py-2 font-semibold">Given</th><th scope="col" className="px-4 py-2 font-semibold">Needed</th><th scope="col" className="px-4 py-2 font-semibold">Result</th></tr>
+                      </thead>
+                      <tbody className="num">
+                        {g.items.map((i) => (
+                          <tr key={i.key} className="border-t border-hair">
+                            <th scope="row" className="px-4 py-2 text-left font-sans font-semibold">{i.rule}</th>
+                            <td className="px-4 py-2">{i.given} s</td>
+                            <td className="px-4 py-2">{i.needed} s</td>
+                            <td className={`px-4 py-2 font-bold ${i.status === "short" ? "text-coral" : i.status === "allowed" ? "text-warn" : "text-brand"}`}>{label[i.status]}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  <p className="border-t border-hair px-4 py-3 text-sm text-muted">These are the manual&apos;s Guidance, not Standards, measured here curb to curb (or to the refuge island). Paragraph 10 adds that a walking speed below 3.5 ft/s should be considered where slower walkers routinely use the crossing. A quick check, not a compliance review.</p>
+                </section>
+              );
+            })()}
 
             <section className="sheet print-full" aria-labelledby="fix-h">
               <div className="sheet-title"><h2 id="fix-h">Fixes, ranked by older women helped</h2><p>Each change scored again on its own</p></div>
