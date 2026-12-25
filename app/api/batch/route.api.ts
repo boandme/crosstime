@@ -1,5 +1,6 @@
 import { GROUPS, rankFixes, timeToServe } from "@/lib/crossing";
 import { parseCrossingsCsv } from "@/lib/csv";
+import { crossingToQuery } from "@/lib/share";
 
 export async function POST(req: Request) {
   const text = await req.text();
@@ -11,6 +12,8 @@ export async function POST(req: Request) {
     const best = r.fixes[0];
     return {
       name: c.name ?? "Unnamed crossing",
+      /** query string that opens this crossing in the checker */
+      query: crossingToQuery(c),
       lengthFt: r.base.lengthFt,
       totalS: r.base.totalS,
       /** seconds of WALK + clearance for 85% of women 65+ to finish */

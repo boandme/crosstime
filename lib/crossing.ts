@@ -198,3 +198,15 @@ export function timeToServe(c: Crossing, g: Group, share = 0.85): number | null 
   if (!(v > 0)) return null;
   return ((toMedian ?? total) * FT) / v;
 }
+
+/**
+ * Where the walker at a given speed quantile is when cross traffic gets a green, stepping off at the start of WALK.
+ * Returns feet from the near curb, or null if that walker has already reached safety (far curb or refuge island).
+ */
+export function positionAtGreenFt(c: Crossing, g: Group, quantile = 0.15): number | null {
+  const { total, toMedian } = crossingLengthFt(c);
+  const T = c.walkS + clearanceS(total, c.clearanceFtPerS);
+  const v = Math.max(0, g.mean + zOf(quantile) * g.sd);
+  const ft = (v * T) / FT;
+  return ft >= (toMedian ?? total) ? null : ft;
+}

@@ -1,39 +1,73 @@
 @import "tailwindcss";
 
+/*
+  CrossTime design tokens: a signal timing sheet.
+  Type: Overpass (from US highway sign lettering) for text; Overpass Mono for measured values, inputs and chart scales.
+  Colour, each with one job:
+    asphalt  ink, roadway, header
+    concrete page background, sidewalk
+    sheet    white panels
+    green    actions and fixes (street-name sign green)
+    orange   stranded walkers and DON'T WALK (Portland orange)
+    yellow   the clearance interval, lane markings and the focus ring (fills only, never text)
+  Spacing: Tailwind steps 1, 2, 3, 4, 6, 8, 12, 16 only (4 to 64 px).
+*/
 @theme {
-  --color-ink: #14181f;
-  --color-muted: #4d5a6b;
-  --color-line: #dbe1e8;
-  --color-paper: #f6f7f9;
-  --color-brand: #0b6e4f;
-  --color-brand-dark: #075139;
-  --color-brand-soft: #e2f3ec;
-  --color-coral: #c2410c;
-  --color-coral-soft: #fdeee9;
-  --color-sage: #2f7a5b;
-  --color-sage-soft: #e6f4ed;
-  --color-warn: #8a5300;
-  --color-warn-soft: #fff4df;
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --color-ink: #1d2126;
+  --color-muted: #4a525c;
+  --color-line: #c9cdc8;
+  --color-hair: #e1e4e0;
+  --color-paper: #eceeeb;
+  --color-sheet: #ffffff;
+  --color-brand: #0f6b45;
+  --color-brand-dark: #0a4f33;
+  --color-brand-soft: #e3f0e8;
+  --color-coral: #b93c0b;
+  --color-coral-soft: #fbeae2;
+  --color-mark: #f2b705;
+  --color-mark-soft: #fdf3d1;
+  --color-warn: #7a4a00;
+  --font-sans: var(--font-overpass), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-overpass-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
 
 html { background: var(--color-paper); color: var(--color-ink); }
-body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; font-size: 1.0625rem; line-height: 1.55; }
 @layer base {
-  :focus-visible { outline: 3px solid #f2a900; outline-offset: 2px; border-radius: 6px; }
+  :focus-visible { outline: 3px solid var(--color-mark); outline-offset: 2px; box-shadow: 0 0 0 5px var(--color-ink); }
+  h1, h2, h3 { line-height: 1.15; letter-spacing: -0.01em; }
 }
-.tabular { font-variant-numeric: tabular-nums; }
-.card { background: #fff; border: 1px solid var(--color-line); border-radius: 14px; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; border-radius: 10px; padding: .55rem 1rem; font-weight: 600; font-size: .92rem; transition: background .15s; }
+.num, .tabular { font-variant-numeric: tabular-nums; }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+
+/* A sheet: white panel, hairline frame, a title strip. Square corners, like a printed form. */
+.sheet { background: var(--color-sheet); border: 1px solid var(--color-line); }
+.sheet-title { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; border-bottom: 1px solid var(--color-line); padding: .75rem 1rem; }
+.sheet-title h2 { font-size: 1.125rem; font-weight: 700; }
+.sheet-title p { font-size: .875rem; color: var(--color-muted); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; padding: .5rem 1.5rem; font-weight: 700; font-size: 1rem; border: 2px solid transparent; }
 .btn-primary { background: var(--color-brand); color: #fff; }
-.btn-primary:hover { background: var(--color-brand-dark); }
-.btn-ghost { background: #fff; border: 1px solid var(--color-line); color: var(--color-ink); }
-.btn-ghost:hover { background: var(--color-brand-soft); }
-.btn:disabled { opacity: .45; cursor: not-allowed; }
-.field { width: 100%; border: 1px solid #c3ccd8; border-radius: 8px; padding: .45rem .6rem; background: #fff; font-size: .92rem; }
-.label { display: block; font-size: .78rem; font-weight: 600; color: var(--color-muted); margin-bottom: .25rem; text-transform: uppercase; letter-spacing: .03em; }
+.btn-primary:hover { background: var(--color-brand-dark); text-decoration: underline; text-underline-offset: 3px; }
+.btn-ghost { background: var(--color-sheet); border-color: var(--color-ink); color: var(--color-ink); }
+.btn-ghost:hover { background: var(--color-ink); color: #fff; }
+.btn:disabled { background: var(--color-hair); color: var(--color-muted); cursor: not-allowed; }
+.link { color: var(--color-brand); text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+.link:hover { color: var(--color-brand-dark); text-decoration-thickness: 2px; }
+
+.field { width: 100%; min-height: 44px; border: 1px solid #8f969d; background: #fff; padding: .5rem .75rem; font-size: 1rem; }
+.field:hover { border-color: var(--color-ink); }
+input.field { font-family: var(--font-mono); }
+.label { display: block; font-size: .9375rem; font-weight: 600; color: var(--color-ink); margin-bottom: .25rem; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
 @media print {
+  @page { size: letter; margin: 12mm; }
   header, footer, .no-print { display: none !important; }
-  body { background: #fff; }
-  .card { border-color: #bbb; }
+  html, body { background: #fff; font-size: 11pt; }
+  .sheet { border-color: #888; break-inside: avoid; }
+  .print-only { display: block !important; }
+  .print-full { grid-column: 1 / -1 !important; }
 }
+.print-only { display: none; }

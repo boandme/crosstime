@@ -1,32 +1,36 @@
 import type { Metadata, Viewport } from "next";
+import { Overpass, Overpass_Mono } from "next/font/google";
 import Link from "next/link";
 import { Logo } from "@/components/Logo";
 import "./globals.css";
+
+const overpass = Overpass({ subsets: ["latin"], weight: ["400", "600", "700", "800"], variable: "--font-overpass", display: "swap" });
+const overpassMono = Overpass_Mono({ subsets: ["latin"], weight: ["400", "600", "700"], variable: "--font-overpass-mono", display: "swap" });
 
 export const metadata: Metadata = {
   title: "CrossTime: crosswalk timing for the people who actually use it",
   description: "Estimate how many older pedestrians can't finish crossing before the signal changes, and rank street-design and timing fixes by people helped.",
 };
-export const viewport: Viewport = { themeColor: "#0b6e4f", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#1d2126", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className="min-h-screen flex flex-col">
-        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 bg-white px-3 py-2 rounded z-50">Skip to content</a>
-        <header className="sticky top-0 z-30 border-b border-line bg-white/90 backdrop-blur">
-          <nav aria-label="Main" className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3">
-            <Link href="/" className="flex shrink-0 items-center gap-2 text-lg font-semibold tracking-tight"><Logo />CrossTime</Link>
-            <ul className="flex items-center gap-0.5 text-sm sm:gap-1 sm:text-[15px]">
+    <html lang="en" className={`${overpass.variable} ${overpassMono.variable}`}>
+      <body className="flex min-h-screen flex-col">
+        <a href="#main" className="sr-only bg-sheet px-4 py-2 font-semibold focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50">Skip to content</a>
+        <header className="border-b-4 border-mark bg-ink text-white">
+          <nav aria-label="Main" className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3">
+            <Link href="/" className="flex shrink-0 items-center gap-2 text-xl font-extrabold tracking-tight hover:underline"><Logo />CrossTime</Link>
+            <ul className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[15px] font-semibold sm:gap-x-6 sm:text-base">
               {[["/check", "Check a crossing"], ["/batch", "Rank crossings"], ["/method", "Method"]].map(([h, l]) => (
-                <li key={h}><Link className="rounded-md px-2 py-1.5 hover:bg-brand-soft sm:px-3" href={h}>{l}</Link></li>
+                <li key={h}><Link className="inline-block py-2 underline-offset-4 hover:underline hover:decoration-mark hover:decoration-2" href={h}>{l}</Link></li>
               ))}
             </ul>
           </nav>
         </header>
         <main id="main" className="flex-1">{children}</main>
-        <footer className="border-t border-line bg-white">
-          <div className="mx-auto max-w-7xl space-y-1 px-4 py-6 text-sm text-muted">
+        <footer className="border-t border-line bg-sheet">
+          <div className="mx-auto max-w-7xl space-y-1 px-4 py-6 text-[15px] text-muted">
             <p>CrossTime is a planning aid that estimates shares from published walking-speed data. It is not a traffic engineering study or a statement of compliance with any standard.</p>
             <p>Walking speeds: Asher et al., Age and Ageing 2012. Signal timing conventions: Maryland SHA Bicycle and Pedestrian Design Guidelines, Ch. 11.</p>
           </div>
