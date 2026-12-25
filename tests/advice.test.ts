@@ -53,3 +53,17 @@ describe("position when cross traffic gets a green", () => {
     expect(positionAtGreenFt({ ...EXAMPLES[2], walkS: 30 }, GROUPS[0])).toBeNull();
   });
 });
+
+import { rankedToCsv } from "@/lib/csv";
+describe("ranked CSV export", () => {
+  it("writes a header and one quoted-safe line per crossing", () => {
+    const csv = rankedToCsv([
+      { name: "Elm St, 3rd Ave", lengthFt: 64.2, totalS: 26, needS: 38, women: 0.427, men: 0.31, best: { name: "Pedestrian refuge island", women: 0.049, addedS: 0 } },
+      { name: "Main St", lengthFt: 38, totalS: 18, needS: null, women: 0.1, men: 0.05, best: null },
+    ]);
+    const lines = csv.trim().split("\n");
+    expect(lines).toHaveLength(3);
+    expect(lines[1]).toBe('1,"Elm St, 3rd Ave",64,26,38,43,31,Pedestrian refuge island,5,0');
+    expect(lines[2]).toBe("2,Main St,38,18,,10,5,,,");
+  });
+});

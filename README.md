@@ -19,7 +19,7 @@ It is for city traffic engineers, and for the older-adult advocates who ask them
   sentence to put to the city.
 - **Share and print.** The address bar always holds the crossing, so a link opens it exactly. "Print timing sheet" gives a one-page summary
   with the inputs, result and ranked fixes.
-- **Rank crossings.** Paste or upload a CSV of crossings and get them ranked, each linked to its full check.
+- **Rank crossings.** Paste or upload a CSV of crossings and get them ranked, each linked to its full check, and download the ranked list as CSV.
 
 ## How it works
 

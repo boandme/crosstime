@@ -2,7 +2,7 @@
 import { apiFetch } from "@/lib/api-client";
 import Link from "next/link";
 import { useState } from "react";
-import { CSV_HEADER } from "@/lib/csv";
+import { CSV_HEADER, rankedToCsv } from "@/lib/csv";
 
 const SAMPLE = `${CSV_HEADER}
 Elm St & 3rd Ave,4,11,2,0,painted,4,no,7,3.5
@@ -77,7 +77,14 @@ export function Batch() {
               </tbody>
             </table>
           </div>
-          <p className="border-t border-hair px-4 py-3 text-sm text-muted">Select a crossing name to open it in the checker, where you can print its timing sheet.</p>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-hair px-4 py-3">
+            <p className="text-sm text-muted">Select a crossing name to open it in the checker, where you can print its timing sheet.</p>
+            <button type="button" className="btn btn-ghost" onClick={() => {
+              const url = URL.createObjectURL(new Blob([rankedToCsv(rows)], { type: "text/csv" }));
+              const a = document.createElement("a"); a.href = url; a.download = "crosstime-ranked-crossings.csv"; a.click();
+              setTimeout(() => URL.revokeObjectURL(url), 1000);
+            }}>Download the ranked list (CSV)</button>
+          </div>
         </section>
       )}
     </div>
