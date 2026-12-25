@@ -163,6 +163,7 @@ export function Checker() {
             <div className="print-only mb-4 border-b-2 border-ink pb-2">
               <p className="text-xl font-extrabold">CrossTime crossing timing sheet: {title}</p>
               <p className="mono text-sm">{today} · {c.travelLanes} lanes × {c.laneWidthFt} ft · parking {c.parkingLanes} · bike {c.bikeLanes} · median {c.median}{c.median !== "none" ? ` ${c.medianWidthFt} ft` : ""} · curb extensions {c.curbExtensions ? "yes" : "no"} · WALK {c.walkS} s · clearance at {c.clearanceFtPerS} ft/s</p>
+              <p className="text-sm">{(() => { const g = guidanceCheck(c); return `Federal timing guidance (MUTCD 11th ed., Section 4I.06): ${g.meetsAll ? "meets all three pedestrian timing checks" : `short of ${g.items.filter((i) => i.status === "short").map((i) => i.rule.toLowerCase()).join(" and ")}`}.`; })()}</p>
             </div>
 
             <section className="sheet" aria-labelledby="res-h">
