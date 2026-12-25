@@ -27,7 +27,7 @@ export function advise(c: Crossing): Advice {
     .sort((a, b) => a.groups[0].failStart - b.groups[0].failStart || a.addedS - b.addedS)[0];
   const first = free ? { key: free.key, name: free.name, detail: free.detail, stranded: free.groups[0].failStart, savesS: -free.addedS } : null;
   let ask: string;
-  if (ok) ask = `Keep the current timing: about ${pct(1 - stranded)} of women over 65 finish crossing in time.`;
+  if (ok) ask = `Keep the current timing: about ${pct(1 - stranded)} of women over 65 ${base.toMedianFt ? "reach the refuge island" : "finish crossing"} in time.`;
   else if (first && first.stranded <= 0.15)
     ask = `Ask for ${PHRASE[first.key] ?? first.name.toLowerCase()} here. That would cut the share of women over 65 left in the road from ${pct(stranded)} to ${pct(first.stranded)} without taking time from drivers.`;
   else if (first && extraWalkS)

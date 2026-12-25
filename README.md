@@ -2,8 +2,33 @@
 
 **Live site: https://boandme.github.io/crosstime/**
 
-Estimates the share of older pedestrians who can't finish a signalised crossing before cross traffic gets a green, from street geometry,
-signal timing and published walking-speed distributions (Asher et al. 2012), and ranks fixes by people helped and signal time added.
+Pedestrian signals are usually timed for a walking speed of 3.5 ft/s. Most people over 65 walk slower. CrossTime estimates the share of older
+pedestrians who are still in the road when cross traffic gets a green, from a crossing's geometry and signal timing, and ranks the fixes by
+people helped and seconds of signal time.
+
+It is for city traffic engineers, and for the older-adult advocates who ask them for safer crossings.
+
+![A 4-lane arterial: 43% of women over 65 are still in the road when cross traffic gets a green](docs/screenshots/02-check-arterial.png)
+
+## What it does
+
+- **Check a crossing.** Lanes, parking, bike lanes, median, curb extensions, WALK seconds and clearance speed go in. Out come the share of women
+  and men over 65 who can't finish, the time it would take to serve 85% of women over 65, a scale plan view showing where the slowest walkers are
+  when the light changes, and a time-distance diagram.
+- **What to do first.** The change that helps most without adding signal time, the WALK that would serve 85% with the street as built, and one
+  sentence to put to the city.
+- **Share and print.** The address bar always holds the crossing, so a link opens it exactly. "Print timing sheet" gives a one-page summary
+  with the inputs, result and ranked fixes.
+- **Rank crossings.** Paste or upload a CSV of crossings and get them ranked, each linked to its full check.
+
+## How it works
+
+Crossing length comes from the lanes and median. Clearance is the length divided by the clearance speed, rounded up; the time to cross is WALK
+plus clearance. Walking speeds for adults over 65 are normal distributions built from Asher et al. (2012): the published means, with each spread
+solved from the published share below 1.2 m/s. The share stranded is the share slower than length divided by time. Each fix is applied to the
+crossing and scored again. The full derivation and its limits are on the Method page.
+
+## Run it
 
 ```bash
 npm install
@@ -11,7 +36,17 @@ npm run dev        # http://localhost:3000
 npm test
 ```
 
-- `lib/crossing.ts`: geometry, clearance, normal-distribution maths, fixes; `lib/csv.ts`: planner CSV
+- `lib/crossing.ts`: geometry, clearance, normal-distribution maths, fixes; `lib/advice.ts`: what to do first; `lib/share.ts`: crossing links; `lib/csv.ts`: planner CSV
 - `app/api/check`, `app/api/batch`: API route handlers
 
-Hosted on GitHub Pages: every push to `main` builds the static site, where the API handlers (`route.api.ts`) run in the browser. On a Node host, `npm run build && npm start` serves the same handlers as API routes. No environment variables.
+Hosted on GitHub Pages: every push to `main` builds the static site, where the API handlers (`route.api.ts`) run in the browser. On a Node host,
+`npm run build && npm start` serves the same handlers as API routes. No environment variables.
+
+## Data and limits
+
+- Walking speeds: Asher L, Aresu M, Falaschetti E, Mindell J. Most older pedestrians are unable to cross the road in time: a cross-sectional
+  study. Age Ageing 2012 (PMID 22695790). One English survey; wheelchair users, people with walkers and children need their own data.
+- Timing conventions: Maryland State Highway Administration, Bicycle and Pedestrian Design Guidelines, Chapter 11.
+- A planning aid, not a traffic engineering study or a statement of compliance with any standard. No start-up delay, crowding or turning
+  vehicles are modelled. A refuge island counts as a safe place to wait.
+- The crossings in the examples and the sample CSV are fictional.
