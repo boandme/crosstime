@@ -22,6 +22,10 @@ const COLORS = ["#b93c0b", "#1d2126", "#0f6b45"];
 const outOfRange = (v: number, min: number, max: number) => !Number.isFinite(v) || v < min || v > max;
 const secs = (s: number) => (s > 0 ? `+${s} s per cycle` : s < 0 ? `saves ${-s} s per cycle` : "no signal time");
 
+/** Fastest believable walking speed (m/s). Brisk adult walking is about 1.8; above 2.5 the person ran or Stop came early. */
+const MAX_WALK = 2.5;
+const plausibleWalk = (v: number) => Number.isFinite(v) && v >= 0.1 && v < MAX_WALK;
+
 function WalkTest({ onSpeed }: { onSpeed: (v: number | null) => void }) {
   const [start, setStart] = useState<number | null>(null);
   const [res, setRes] = useState<number | null>(null);
@@ -38,10 +42,15 @@ function WalkTest({ onSpeed }: { onSpeed: (v: number | null) => void }) {
         {start === null ? (
           <button className="btn btn-primary" onClick={() => { setStart(performance.now()); setRes(null); }}>Start</button>
         ) : (
-          <button className="btn btn-primary" onClick={() => { const s = (performance.now() - start) / 1000; const v = dist / s; setStart(null); setRes(v); onSpeed(v > 0.1 && v < 3 ? v : null); }}>Stop</button>
+          <button className="btn btn-primary" onClick={() => { const s = (performance.now() - start) / 1000; const v = dist / s; setStart(null); setRes(v); onSpeed(plausibleWalk(v) ? v : null); }}>Stop</button>
         )}
-        {res !== null && <span className="num font-bold" role="status">{res.toFixed(2)} m/s</span>}
-        {res !== null && <button className="link text-sm" onClick={() => { setRes(null); onSpeed(null); }}>Clear my speed</button>}
+        {res !== null && plausibleWalk(res) && <span className="num font-bold" role="status">{res.toFixed(2)} m/s</span>}
+        {res !== null && !plausibleWalk(res) && (
+          <span role="status" className="font-bold">
+            {res >= MAX_WALK ? `Faster than anyone walks (${res.toFixed(1)} m/s): Stop was probably tapped early. Press Start to try again.` : `Slower than 0.1 m/s: Stop was probably tapped late. Press Start to try again.`} Not added to the table.
+          </span>
+        )}
+        {res !== null && plausibleWalk(res) && <button className="link text-sm" onClick={() => { setRes(null); onSpeed(null); }}>Clear my speed</button>}
       </div>
     </div>
   );
