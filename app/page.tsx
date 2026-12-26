@@ -34,7 +34,7 @@ function HeroSheet() {
           <tbody>
             {rows.map((r, i) => (
               <tr key={r.name} className="border-t border-hair">
-                <th scope="row" className={`py-2 pr-2 text-left ${i === 0 ? "font-bold" : "font-semibold"}`}>{r.name}{r.cost !== null && <span className="block text-sm font-normal text-muted">{secs(r.cost)} · {r.money} to build</span>}</th>
+                <th scope="row" className={`py-2 pr-2 text-left ${i === 0 ? "font-bold" : "font-semibold"}`}>{r.name}{r.cost !== null && <span className="block text-sm font-normal text-muted">{`${secs(r.cost)}, ${r.money} to build`}</span>}</th>
                 <td className="w-2/5 py-2" aria-hidden="true"><div className={`h-3 ${i === 0 ? "bg-coral" : "bg-brand"}`} style={{ width: `${Math.max(2, r.share * 100)}%` }} /></td>
                 <td className={`num w-14 py-2 text-right font-bold ${i === 0 ? "text-coral" : "text-brand"}`}>{pct(r.share)}</td>
               </tr>
