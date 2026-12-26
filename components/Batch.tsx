@@ -50,7 +50,18 @@ export function Batch() {
             <h2 id="rank-h">Ranked, most older women left in the road first</h2>
             <p>{worst} of {rows.length} crossings leave more than 15% in the road{(() => { const m = rows.filter((r) => r.meetsGuidance).length; return m && worst ? `; ${m === rows.length ? "all" : m} meet the MUTCD timing checks` : ""; })()}</p>
           </div>
-          <div className="overflow-x-auto">
+          {/* on a phone each crossing is one block, so the share left in the road is seen without scrolling sideways */}
+          <ol className="sm:hidden">
+            {rows.map((r, i) => (
+              <li key={r.name} className="border-t border-hair px-4 py-3">
+                <p className="font-semibold"><span className="num text-muted">{i + 1}. </span>{r.query ? <Link className="link" href={`/check?${r.query}`}>{r.name}</Link> : r.name}</p>
+                <p className="mt-1"><span className={`num text-xl font-bold ${r.women > 0.25 ? "text-coral" : ""}`}>{pct(r.women)}</span> of women over 65 in the road <span className="text-muted">(men <span className="num">{pct(r.men)}</span>)</span></p>
+                <p className="text-sm text-muted"><span className="num">{Math.round(r.lengthFt)} ft, {r.totalS} s given{r.needS !== null && r.needS !== undefined ? ` (${r.needS} s for 85%)` : ""}</span>{r.meetsGuidance === undefined ? "" : <>; MUTCD timing <span className={r.meetsGuidance === false ? "font-semibold text-coral" : ""}>{r.meetsGuidance ? "meets" : "short"}</span></>}</p>
+                <p className="mt-1 text-sm">Best fix: {r.best ? <>{r.best.name} <span className="num">→ {pct(r.best.women)}</span>{r.best.addedS > 0 ? <span className="num text-muted"> (+{r.best.addedS} s)</span> : ""}</> : "none needed"}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="hidden overflow-x-auto sm:block">
             <table className="w-full min-w-[860px] text-[15px]">
               <caption className="sr-only">Crossings ranked by share of women over 65 who can&apos;t finish in time</caption>
               <thead className="text-left text-sm text-muted">
