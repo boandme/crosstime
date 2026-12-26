@@ -26,6 +26,20 @@ const secs = (s: number) => (s > 0 ? `+${s} s per cycle` : s < 0 ? `saves ${-s} 
 const MAX_WALK = 2.5;
 const plausibleWalk = (v: number) => Number.isFinite(v) && v >= 0.1 && v < MAX_WALK;
 
+/**
+ * A number box that keeps what is typed: clearing it to retype doesn't turn it into 0 (and the result into the
+ * minimum timing) or show "012" for 12. The crossing keeps its last number until a new one is typed.
+ */
+function NumInput({ id, value, min, max, step, describedBy, onNum }: { id: string; value: number; min: number; max: number; step: number; describedBy?: string; onNum: (v: number) => void }) {
+  const [t, setT] = useState(String(value));
+  useEffect(() => { setT((x) => (x.trim() !== "" && Number(x) === value ? x : String(value))); }, [value]);
+  return (
+    <input id={id} type="number" inputMode="decimal" className="field" min={min} max={max} step={step} value={t} aria-describedby={describedBy}
+      onChange={(e) => { const v = e.target.value; setT(v); if (v.trim() !== "" && Number.isFinite(Number(v))) onNum(Number(v)); }}
+      onBlur={() => setT(String(value))} />
+  );
+}
+
 function WalkTest({ onSpeed }: { onSpeed: (v: number | null) => void }) {
   const [start, setStart] = useState<number | null>(null);
   const [res, setRes] = useState<number | null>(null);
@@ -96,7 +110,7 @@ export function Checker() {
   const numField = (k: keyof Crossing, label: string, min: number, max: number, step = 1) => (
     <div>
       <label className="label" htmlFor={`f-${k}`}>{label}</label>
-      <input id={`f-${k}`} type="number" inputMode="decimal" className="field" min={min} max={max} step={step} value={c[k] as number} aria-describedby={outOfRange(c[k] as number, min, max) ? `w-${k}` : undefined} onChange={(e) => set(k, Number(e.target.value) as never)} />
+      <NumInput id={`f-${k}`} min={min} max={max} step={step} value={c[k] as number} describedBy={outOfRange(c[k] as number, min, max) ? `w-${k}` : undefined} onNum={(v) => set(k, v as never)} />
       {outOfRange(c[k] as number, min, max) && (
         <p id={`w-${k}`} className="mt-1 text-[14px] font-semibold text-warn">
           Counted as {res?.crossing[k] as number ?? (Number(c[k]) < min ? min : max)} (it takes {min} to {max}).{/Ft$/.test(String(k)) && Number(c[k]) > 1.5 && Number(c[k]) < 6 ? ` Widths are in feet: ${Number(c[k])} m is about ${Math.round(Number(c[k]) * 3.281)} ft.` : ""}
