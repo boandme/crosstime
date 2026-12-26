@@ -39,7 +39,7 @@ export function Batch() {
           <details className="text-[15px]">
             <summary className="cursor-pointer font-semibold hover:underline">Columns</summary>
             <p className="mono mt-2 break-all text-sm text-muted">{CSV_HEADER}</p>
-            <p className="mt-2 text-muted">median is none, painted or refuge (raised or island also mean a refuge); curb_extensions is yes or no; clearance_ft_per_s is usually 3.5. With these names in a header row the columns can come in any order, as a spreadsheet exports them; commas or semicolons, names in quotes and numbers with units (commas or semicolons, and names in quotes, are fine.ldquo;11 ftcommas or semicolons, and names in quotes, are fine.rdquo;, commas or semicolons, and names in quotes, are fine.ldquo;7 scommas or semicolons, and names in quotes, are fine.rdquo;) are fine.</p>
+            <p className="mt-2 text-muted">median is none, painted or refuge (raised or island also mean a refuge); curb_extensions is yes or no; clearance_ft_per_s is usually 3.5. With these names in a header row the columns can come in any order, as a spreadsheet exports them; commas or semicolons, names in quotes and numbers with units (&ldquo;11 ft&rdquo;, &ldquo;7 s&rdquo;) are fine.</p>
           </details>
           {err && <p role="status" className="font-semibold text-warn">{err}</p>}
         </div>
