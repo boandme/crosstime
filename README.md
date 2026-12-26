@@ -10,6 +10,8 @@ It is for city traffic engineers, and for the older-adult advocates who ask them
 
 ![A 4-lane arterial: 43% of women over 65 are still in the road when cross traffic gets a green](docs/screenshots/02-check-arterial.png)
 
+![What each fix costs: the refuge island is the least costly change that serves 85% of women over 65 on the example arterial](docs/screenshots/03-fix-costs.png)
+
 ## What it does
 
 - **Check a crossing.** Lanes, parking, bike lanes, median, curb extensions, WALK seconds and clearance speed go in. Out come the share of women
