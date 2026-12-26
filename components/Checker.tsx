@@ -348,11 +348,11 @@ export function Checker() {
                       const w = f.groups.find((g) => g.key === "older-women")!;
                       return (
                         <tr key={f.key} className="border-t border-hair align-top max-sm:grid max-sm:grid-cols-[auto_auto_1fr] max-sm:pb-3">
-                          <th scope="row" className="px-4 py-3 text-left max-sm:col-span-3 max-sm:pb-1"><span className="font-bold">{f.name}</span><span className="block text-sm font-normal text-muted">{f.detail}</span></th>
+                          <th scope="row" className="px-4 py-3 text-left max-sm:col-span-3 max-sm:pb-1"><span className="font-bold">{f.name}</span><span className="block text-sm font-normal text-muted print:hidden">{f.detail}</span></th>
                           <td className="num whitespace-nowrap px-4 py-3 max-sm:py-0"><span className="text-muted">{pct(women.failStart)} →</span> <strong className={w.failStart > 0.25 ? "text-coral" : "text-brand"}>{pct(w.failStart)}</strong></td>
                           <td className="num whitespace-nowrap px-4 py-3 max-sm:py-0">{Math.round(f.lengthFt)} ft</td>
                           <td className={`num px-4 py-3 max-sm:py-0 ${f.addedS > 0 ? "text-warn" : "text-brand"}`}>{secs(f.addedS)}</td>
-                          <td className="px-4 py-3 text-[15px] max-sm:col-span-3 max-sm:pt-1 max-sm:pb-0">{(() => { const k = costOf(f.key, f.detail); return <><span className="mono font-bold">{BAND_SIGN[k.band]}</span> <span className="whitespace-nowrap">{BAND_LABEL[k.band]}</span>{k.dollars && <span className="block text-sm text-muted">{k.dollars}</span>}{k.quick && <span className="block text-sm text-muted">Quick-build: {k.quick}</span>}</>; })()}</td>
+                          <td className="px-4 py-3 text-[15px] max-sm:col-span-3 max-sm:pt-1 max-sm:pb-0">{(() => { const k = costOf(f.key, f.detail); return <><span className="mono font-bold">{BAND_SIGN[k.band]}</span> <span className="whitespace-nowrap">{BAND_LABEL[k.band]}</span>{k.dollars && <span className="block text-sm text-muted print:hidden">{k.dollars}</span>}{k.quick && <span className="block text-sm text-muted print:hidden">Quick-build: {k.quick}</span>}</>; })()}</td>
                         </tr>
                       );
                     })}
