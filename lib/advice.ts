@@ -1,5 +1,6 @@
 import { guidanceCheck } from "./guidance";
 import { GROUPS, rankFixes, timeToServe, type Crossing } from "./crossing";
+import { costPlan, costSentence } from "./costs";
 
 export interface Advice {
   /** true when at least 85% of women over 65 already finish */
@@ -55,6 +56,7 @@ export function cityNote(c: Crossing, a: Advice, link: string): string {
     "",
     a.ask,
   ];
+  if (!a.ok) lines.push(`${costSentence(costPlan(c))} (Cost bands: Caltrans Pedestrian Safety Countermeasures Toolbox, 2019.)`);
   if (!a.ok && a.extraWalkS) lines.push(`With the street as built, a WALK of ${c.walkS + a.extraWalkS} s instead of ${c.walkS} s would let 85% of women over 65 finish.`);
   lines.push("", `The full check, with its method and sources: ${link}`);
   return lines.join("\n");

@@ -56,6 +56,17 @@ export default function Method() {
         older walkers that timing would still leave in the road. Paragraph 10 adds that a walking speed below 3.5 ft/s should be considered where
         slower walkers routinely use the crossing.
       </p>
+      <h2 className="mt-8 text-xl font-bold border-t border-line pt-6">What each fix costs</h2>
+      <p className="mt-2">
+        Each change carries the relative cost band Caltrans gives the matching countermeasure in its Pedestrian Safety Countermeasures Toolbox
+        (June 2019, Table 3): $ under $10,000, $$ $10,000 to $100,000, $$$ over $100,000. Longer WALK and a 3.0 ft/s clearance are
+        &ldquo;Extend Pedestrian Crossing Time&rdquo; ($); curb extensions and refuge islands are $$, with paint and plastic quick-build
+        versions at $; a road diet is $$$. The street-design package takes the band of its dearest part. For curb extensions a dollar figure
+        is also given: a median of $10,150 each across 28 observations from 19 US sources, ranging from $1,070 to $41,170 in 2012 dollars
+        (Bushell, Poole, Rodriguez and Zegeer, 2013), times two for the two ends of the crossing. The least costly change that serves 85% of
+        women over 65 is the one in the lowest band that leaves 15% or fewer in the road and adds no signal time. Costs vary widely from site to
+        site; both sources say to use them for estimates, not bid prices.
+      </p>
       <h2 className="mt-8 text-xl font-bold border-t border-line pt-6">Checks</h2>
       <ul className="mt-2 list-disc space-y-1.5 pl-6">
         <li>The normal CDF and its inverse agree, and the derived SDs reproduce Asher et al.&apos;s 93% and 84% exactly.</li>
@@ -73,6 +84,8 @@ export default function Method() {
         <li>Asher L, Aresu M, Falaschetti E, Mindell J. Most older pedestrians are unable to cross the road in time: a cross-sectional study. <i>Age Ageing</i> 2012. PMID 22695790.</li>
         <li>Maryland State Highway Administration. Bicycle and Pedestrian Design Guidelines, Chapter 11: Pedestrian Signs and Signals. <a className="link" href="https://roads.maryland.gov/OOTS/Chapter%2011%20-%20Ped%20Signs%20and%20Signals.pdf">roads.maryland.gov</a></li>
         <li>Federal Highway Administration. Manual on Uniform Traffic Control Devices, 11th Edition (2023), Section 4I.06, Pedestrian Intervals and Signal Phases. <a className="link" href="https://mutcd.fhwa.dot.gov/">mutcd.fhwa.dot.gov</a></li>
+        <li>Caltrans. Pedestrian Safety Countermeasures Toolbox, June 2019, Table 3: Relative Countermeasure Cost. <a className="link" href="https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ped-bike/caltrans-ped-safety-countermeasures-toolbox-a11y.pdf">dot.ca.gov</a></li>
+        <li>Bushell M, Poole B, Rodriguez D, Zegeer C. Costs for Pedestrian and Bicyclist Infrastructure Improvements. UNC Highway Safety Research Center, 2013. Summary table: <a className="link" href="https://www.pedbikeinfo.org/downloads/Countermeasure_Costs_Summary_Oct2013.pdf">pedbikeinfo.org</a></li>
       </ol>
     </article>
   );

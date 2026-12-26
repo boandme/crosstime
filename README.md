@@ -20,6 +20,9 @@ It is for city traffic engineers, and for the older-adult advocates who ask them
   crossing still leaves in the road when it meets them. The example arterial meets all three and still leaves 43%.
 - **What to do first.** The change that helps most without adding signal time, the WALK that would serve 85% with the street as built, and one
   sentence to put to the city.
+- **What each fix costs.** Every change carries its Caltrans cost band (under $10,000, $10,000 to $100,000, over $100,000), with a dollar range
+  for curb extensions from 28 US bids, and quick-build versions where Caltrans lists them. A chart places each fix by cost against the share of
+  older women it still leaves in the road, and one sentence names the least costly change that serves 85% of them without adding signal time.
 - **Share and print.** The address bar always holds the crossing, so a link opens it exactly. "Print timing sheet" gives a one-page summary
   with the inputs, result and ranked fixes. "Copy a note to the city" puts a short request on the clipboard, ready for a 311
   form or an email to the traffic engineer: the crossing, the finding, what to ask for and the link.
@@ -41,7 +44,7 @@ npm run dev        # http://localhost:3000
 npm test
 ```
 
-- `lib/crossing.ts`: geometry, clearance, normal-distribution maths, fixes; `lib/advice.ts`: what to do first; `lib/share.ts`: crossing links; `lib/csv.ts`: planner CSV
+- `lib/crossing.ts`: geometry, clearance, normal-distribution maths, fixes; `lib/advice.ts`: what to do first; `lib/costs.ts`: fix costs; `lib/share.ts`: crossing links; `lib/csv.ts`: planner CSV
 - `app/api/check`, `app/api/batch`: API route handlers
 
 Hosted on GitHub Pages: every push to `main` builds the static site, where the API handlers (`route.api.ts`) run in the browser. On a Node host,
@@ -52,6 +55,8 @@ Hosted on GitHub Pages: every push to `main` builds the static site, where the A
 - Walking speeds: Asher L, Aresu M, Falaschetti E, Mindell J. Most older pedestrians are unable to cross the road in time: a cross-sectional
   study. Age Ageing 2012 (PMID 22695790). One English survey; wheelchair users, people with walkers and children need their own data.
 - Timing conventions: Maryland State Highway Administration, Bicycle and Pedestrian Design Guidelines, Chapter 11.
+- Fix costs: Caltrans, Pedestrian Safety Countermeasures Toolbox (2019), Table 3; Bushell, Poole, Rodriguez and Zegeer, Costs for Pedestrian
+  and Bicyclist Infrastructure Improvements (UNC Highway Safety Research Center, 2013). Planning estimates, not bid prices.
 - A planning aid, not a traffic engineering study or a statement of compliance with any standard. No start-up delay, crowding or turning
   vehicles are modelled. A refuge island counts as a safe place to wait.
 - The crossings in the examples and the sample CSV are fictional.

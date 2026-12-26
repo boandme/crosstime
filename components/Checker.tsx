@@ -6,6 +6,8 @@ import { EXAMPLES, GROUPS, MIN_REFUGE_FT, positionAtGreenFt, timeToServe, zOf, t
 import { advise, cityNote } from "@/lib/advice";
 import { crossingFromQuery, crossingToQuery } from "@/lib/share";
 import { guidanceCheck } from "@/lib/guidance";
+import { BAND_LABEL, BAND_SIGN, costOf, costPlan, costSentence } from "@/lib/costs";
+import { CostChart } from "./CostChart";
 
 interface GroupResult { key: string; name: string; failStart: number; failLate: number; medianShortS: number; neededSpeed: number }
 interface FixRes { key: string; name: string; detail: string; lengthFt: number; addedS: number; groups: GroupResult[] }
@@ -319,12 +321,27 @@ export function Checker() {
               );
             })()}
 
+            {(() => {
+              const plan = costPlan(res.crossing);
+              return (
+                <section className="sheet print:hidden" aria-labelledby="cost-h">
+                  <div className="sheet-title"><h2 id="cost-h">What each fix costs, and whom it gets across</h2><p>Caltrans relative cost bands, 2019</p></div>
+                  <p className="px-4 pt-3 text-[17px] font-semibold">{costSentence(plan)}</p>
+                  <div className="px-2 pt-2 sm:px-4"><CostChart plan={plan} /></div>
+                  <p className="border-t border-hair px-4 py-3 text-sm text-muted">
+                    Cost bands from the Caltrans Pedestrian Safety Countermeasures Toolbox (2019), Table 3: $ under $10,000, $$ $10,000 to $100,000, $$$ over $100,000 per location.
+                    Curb extensions cost a median of $10,150 each in 28 US bids (range $1,070 to $41,170, 2012 dollars; Bushell et al. 2013). Retiming costs little to build but adds seconds to every cycle. Use these for planning, not as bid prices.
+                  </p>
+                </section>
+              );
+            })()}
+
             <section className="sheet print-full" aria-labelledby="fix-h">
               <div className="sheet-title"><h2 id="fix-h">Fixes, ranked by older women helped</h2><p>Each change scored again on its own</p></div>
               <div className="overflow-x-auto">
                 <table className="w-full text-[15px]">
                   <thead className="text-left text-sm text-muted max-sm:sr-only">
-                    <tr><th scope="col" className="px-4 py-2 font-semibold">Change</th><th scope="col" className="px-4 py-2 font-semibold">Women 65+ in the road</th><th scope="col" className="px-4 py-2 font-semibold">Crossing</th><th scope="col" className="px-4 py-2 font-semibold">Signal time</th></tr>
+                    <tr><th scope="col" className="px-4 py-2 font-semibold">Change</th><th scope="col" className="px-4 py-2 font-semibold">Women 65+ in the road</th><th scope="col" className="px-4 py-2 font-semibold">Crossing</th><th scope="col" className="px-4 py-2 font-semibold">Signal time</th><th scope="col" className="px-4 py-2 font-semibold">Cost to build</th></tr>
                   </thead>
                   <tbody>
                     {res.fixes.map((f) => {
@@ -335,6 +352,7 @@ export function Checker() {
                           <td className="num whitespace-nowrap px-4 py-3 max-sm:py-0"><span className="text-muted">{pct(women.failStart)} →</span> <strong className={w.failStart > 0.25 ? "text-coral" : "text-brand"}>{pct(w.failStart)}</strong></td>
                           <td className="num whitespace-nowrap px-4 py-3 max-sm:py-0">{Math.round(f.lengthFt)} ft</td>
                           <td className={`num px-4 py-3 max-sm:py-0 ${f.addedS > 0 ? "text-warn" : "text-brand"}`}>{secs(f.addedS)}</td>
+                          <td className="px-4 py-3 text-[15px] max-sm:col-span-3 max-sm:pt-1 max-sm:pb-0">{(() => { const k = costOf(f.key, f.detail); return <><span className="mono font-bold">{BAND_SIGN[k.band]}</span> <span className="whitespace-nowrap">{BAND_LABEL[k.band]}</span>{k.dollars && <span className="block text-sm text-muted">{k.dollars}</span>}{k.quick && <span className="block text-sm text-muted">Quick-build: {k.quick}</span>}</>; })()}</td>
                         </tr>
                       );
                     })}
@@ -342,7 +360,8 @@ export function Checker() {
                 </table>
               </div>
             </section>
-            <p className="print-only mt-2 text-xs">Estimated with CrossTime from published walking speeds (Asher et al., Age and Ageing 2012) and common timing conventions (Maryland SHA, Ch. 11). A planning aid, not a traffic engineering study.</p>
+            <p className="print-only mt-2 text-sm font-semibold">{costSentence(costPlan(res.crossing))}</p>
+            <p className="print-only mt-2 text-xs">Cost bands: Caltrans Pedestrian Safety Countermeasures Toolbox (2019), Table 3. Curb extension prices: Bushell et al. (2013), 2012 dollars. Estimated with CrossTime from published walking speeds (Asher et al., Age and Ageing 2012) and common timing conventions (Maryland SHA, Ch. 11). A planning aid, not a traffic engineering study.</p>
           </>
         )}
       </div>

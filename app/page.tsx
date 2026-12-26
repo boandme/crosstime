@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { EXAMPLES, FT, rankFixes } from "@/lib/crossing";
 import { advise } from "@/lib/advice";
+import { BAND_LABEL, costOf } from "@/lib/costs";
 import { SpeedGap } from "@/components/SpeedGap";
 import { crossingToQuery } from "@/lib/share";
 
@@ -12,8 +13,8 @@ function HeroSheet() {
   const c = EXAMPLES[0];
   const { base, fixes } = rankFixes(c);
   const rows = [
-    { name: "As built", share: base.groups[0].failStart, cost: null as number | null },
-    ...fixes.slice(0, 3).map((f) => ({ name: f.name, share: f.groups[0].failStart, cost: f.addedS })),
+    { name: "As built", share: base.groups[0].failStart, cost: null as number | null, money: "" },
+    ...fixes.slice(0, 3).map((f) => ({ name: f.name, share: f.groups[0].failStart, cost: f.addedS, money: BAND_LABEL[costOf(f.key, f.detail).band] })),
   ];
   const span = base.totalS + 8;
   const a = advise(c);
@@ -33,7 +34,7 @@ function HeroSheet() {
           <tbody>
             {rows.map((r, i) => (
               <tr key={r.name} className="border-t border-hair">
-                <th scope="row" className={`py-2 pr-2 text-left ${i === 0 ? "font-bold" : "font-semibold"}`}>{r.name}{r.cost !== null && <span className="block text-sm font-normal text-muted">{secs(r.cost)}</span>}</th>
+                <th scope="row" className={`py-2 pr-2 text-left ${i === 0 ? "font-bold" : "font-semibold"}`}>{r.name}{r.cost !== null && <span className="block text-sm font-normal text-muted">{secs(r.cost)} · {r.money} to build</span>}</th>
                 <td className="w-2/5 py-2" aria-hidden="true"><div className={`h-3 ${i === 0 ? "bg-coral" : "bg-brand"}`} style={{ width: `${Math.max(2, r.share * 100)}%` }} /></td>
                 <td className={`num w-14 py-2 text-right font-bold ${i === 0 ? "text-coral" : "text-brand"}`}>{pct(r.share)}</td>
               </tr>
