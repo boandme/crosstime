@@ -86,6 +86,14 @@ describe("planner CSV from a spreadsheet", () => {
     const r = parseCrossingsCsv(`\uFEFF${head}\n10;Oak & 9th;2;11;0;1;Raised island;8;yes;3`);
     expect(r.rows[0]).toMatchObject({ name: "Oak & 9th", walkS: 10, travelLanes: 2, bikeLanes: 1, median: "refuge", medianWidthFt: 8, curbExtensions: true, clearanceFtPerS: 3 });
   });
+  it("reads numbers typed with units, and decimal commas in a semicolon file", () => {
+    const r = parseCrossingsCsv(`${CSV_HEADER}\nElm,4,11 ft,2,0,painted,4 ft,no,7 s,3.5 ft/s`);
+    expect(r.skipped).toEqual([]);
+    expect(r.rows[0]).toMatchObject({ laneWidthFt: 11, medianWidthFt: 4, walkS: 7, clearanceFtPerS: 3.5 });
+    const e = parseCrossingsCsv(`${CSV_HEADER.replace(/,/g, ";")}\nElm;4;10,5;2;0;painted;4;no;7;3,5`);
+    expect(e.rows[0]).toMatchObject({ laneWidthFt: 10.5, clearanceFtPerS: 3.5 });
+    expect(parseCrossingsCsv(`${CSV_HEADER}\nElm,4,eleven,2,0,painted,4,no,7,3.5`).skipped).toEqual([2]);
+  });
 });
 
 import { POST as batchPost } from "@/app/api/batch/route.api";

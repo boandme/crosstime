@@ -53,7 +53,13 @@ export function parseCrossingsCsv(text: string): { rows: Crossing[]; skipped: nu
     }
     if (f.length < 10) return skipped.push(i + 1);
     const g = (c: number) => f[idx[c]] ?? "";
-    const num = (x: string) => (x === "" ? undefined : Number(x));
+    // "11 ft", "7 s", "3.5 ft/s" read as their number; with semicolons, a decimal comma ("3,5") is a decimal point
+    const num = (x: string) => {
+      if (x === "") return undefined;
+      let t = x.replace(/\s*(?:ft\/s|ft|feet|'|s|sec|secs|seconds)\.?$/i, "");
+      if (sep === ";") t = t.replace(/^(\d+),(\d+)$/, "$1.$2");
+      return Number(t);
+    };
     const vals = [1, 2, 3, 4, 6, 8, 9].map((k) => num(g(k)));
     if (vals.some((v) => v !== undefined && !Number.isFinite(v))) return skipped.push(i + 1);
     rows.push(
