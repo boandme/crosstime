@@ -2,6 +2,7 @@ import { GROUPS, rankFixes, timeToServe } from "@/lib/crossing";
 import { parseCrossingsCsv } from "@/lib/csv";
 import { crossingToQuery } from "@/lib/share";
 import { guidanceCheck } from "@/lib/guidance";
+import { BAND_LABEL, costPlan } from "@/lib/costs";
 
 export async function POST(req: Request) {
   const text = await req.text();
@@ -26,6 +27,13 @@ export async function POST(req: Request) {
       /** WALK and clearance meet the three timing checks of MUTCD Section 4I.06 */
       meetsGuidance: guidanceCheck(c).meetsAll,
       best: best ? { name: best.name, women: best.groups[0].failStart, addedS: best.addedS } : null,
+      /** the least costly single change that leaves 15% or fewer of women over 65 in the road (one that adds no signal time first) */
+      cheap: (() => {
+        const p = costPlan(c);
+        if (p.stranded <= 0.15) return null;
+        const f = p.cheapestFree ?? p.cheapestAny;
+        return f ? { name: f.name, band: f.cost.band, bandLabel: BAND_LABEL[f.cost.band], women: f.stranded, addedS: f.addedS } : { name: "", band: 0, bandLabel: "", women: 1, addedS: 0 };
+      })(),
     };
   });
   out.sort((a, b) => b.women - a.women);

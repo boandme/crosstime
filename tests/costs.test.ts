@@ -57,3 +57,21 @@ describe("cost in the note to the city", () => {
     expect(n).toMatch(/Caltrans/);
   });
 });
+
+import { POST } from "@/app/api/batch/route.api";
+import { CSV_HEADER, rankedToCsv } from "@/lib/csv";
+describe("ranked list costs", () => {
+  it("names the least costly fix for 85% on every crossing that needs one, and writes it to the CSV", async () => {
+    const csv = `${CSV_HEADER}\nRoute 9 & Mill Rd,6,12,0,2,painted,10,no,7,3.5\nMain St & Church St,2,11,2,0,none,0,no,7,3.5\nArterial,4,11,2,0,painted,4,no,7,3.5`;
+    const j = await (await POST(new Request("http://x/api/batch", { method: "POST", body: csv }))).json();
+    expect(j.ok).toBe(true);
+    for (const r of j.rows) {
+      if (r.women > 0.15) { expect(r.cheap).not.toBeNull(); if (r.cheap.name) expect(r.cheap.women).toBeLessThanOrEqual(0.15); }
+      else expect(r.cheap).toBeNull();
+    }
+    const art = j.rows.find((r: { name: string }) => r.name === "Arterial");
+    expect(art.cheap.name).toBe("Pedestrian refuge island");
+    expect(rankedToCsv(j.rows)).toMatch(/least_cost_fix_band/);
+    expect(rankedToCsv(j.rows)).toMatch(/Pedestrian refuge island,"?\$10,000 to \$100,000/);
+  });
+});

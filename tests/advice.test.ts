@@ -63,8 +63,8 @@ describe("ranked CSV export", () => {
     ]);
     const lines = csv.trim().split("\n");
     expect(lines).toHaveLength(3);
-    expect(lines[1]).toBe('1,"Elm St, 3rd Ave",64,26,38,43,31,Pedestrian refuge island,5,0,');
-    expect(lines[2]).toBe("2,Main St,38,18,,10,5,,,,");
+    expect(lines[1]).toBe('1,"Elm St, 3rd Ave",64,26,38,43,31,Pedestrian refuge island,5,0,,,');
+    expect(lines[2]).toBe("2,Main St,38,18,,10,5,,,,,,");
   });
 });
 

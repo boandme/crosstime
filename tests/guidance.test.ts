@@ -38,9 +38,9 @@ import { rankedToCsv } from "@/lib/csv";
 describe("ranked CSV with the guidance column", () => {
   it("writes yes or no", () => {
     const csv = rankedToCsv([{ name: "A", lengthFt: 64, totalS: 26, needS: 38, women: 0.43, men: 0.31, best: null, meetsGuidance: true }, { name: "B", lengthFt: 86, totalS: 29, needS: 50, women: 0.6, men: 0.5, best: null, meetsGuidance: false }]);
-    expect(csv.split("\n")[0].endsWith("meets_mutcd_4i06_timing")).toBe(true);
-    expect(csv.split("\n")[1].endsWith(",yes")).toBe(true);
-    expect(csv.split("\n")[2].endsWith(",no")).toBe(true);
+    expect(csv.split("\n")[0]).toContain(",meets_mutcd_4i06_timing,");
+    expect(csv.split("\n")[1].endsWith(",yes,,")).toBe(true);
+    expect(csv.split("\n")[2].endsWith(",no,,")).toBe(true);
   });
 });
 
