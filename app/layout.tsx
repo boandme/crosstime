@@ -7,9 +7,15 @@ import "./globals.css";
 const overpass = localFont({ src: "./fonts/overpass.woff2", weight: "100 900", variable: "--font-overpass", display: "swap" });
 const overpassMono = localFont({ src: "./fonts/overpass-mono.woff2", weight: "300 700", variable: "--font-overpass-mono", display: "swap" });
 
+const TITLE = "CrossTime: crosswalk timing for the people who actually use it";
+const DESCRIPTION = "Estimate how many older pedestrians can't finish crossing before the signal changes, and rank street-design and timing fixes by people helped.";
+// absolute links for link previews (chat apps and email show the title, the description and a picture of the landing page)
 export const metadata: Metadata = {
-  title: "CrossTime: crosswalk timing for the people who actually use it",
-  description: "Estimate how many older pedestrians can't finish crossing before the signal changes, and rank street-design and timing fixes by people helped.",
+  metadataBase: new URL("https://boandme.github.io/crosstime/"),
+  title: TITLE,
+  description: DESCRIPTION,
+  openGraph: { title: TITLE, description: DESCRIPTION, type: "website", url: "./", images: [{ url: "og.png", width: 1200, height: 630, alt: "The CrossTime home page" }] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["og.png"] },
 };
 export const viewport: Viewport = { themeColor: "#1d2126", width: "device-width", initialScale: 1 };
 
